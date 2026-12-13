@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>设计系统与组件对标</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="research.css" />
+</head>
+<body>
+<a class="back" href="./">← 返回一餐计划</a>
+<header id="title-block-header">
+<h1 class="title">设计系统与组件对标</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#动效库补充候选前-10-原榜"
+id="toc-动效库补充候选前-10-原榜">动效库补充候选：前 10 原榜</a></li>
+<li><a href="#深读的原始规范与可迁移验收"
+id="toc-深读的原始规范与可迁移验收">深读的原始规范与可迁移验收</a></li>
+<li><a href="#建议的可观察验收"
+id="toc-建议的可观察验收">建议的可观察验收</a></li>
+</ul>
+</nav>
+<p>检索日：2026-12-13（北京时间）。范围：GitHub 仓库搜索
+<code>topic:design-system</code>，不限定语言、不排除归档仓库；按 Stars
+降序取前 50。原始搜索命中总数为 10986，列表为单次快照，Star 会变化。</p>
+<p><a
+href="https://github.com/search?q=topic%3Adesign-system&amp;type=repositories&amp;s=stars&amp;o=desc">打开原榜</a>。此口径不能覆盖全部设计组件或动效项目；topic
+由作者添加，榜内存在非 UI 项目、资料集和归档库。Star
+表示热度，不等于视觉质量、可用性或许可适配。页面优化以相关原始规范和实际页面为准。</p>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 17%" />
+<col style="width: 23%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">排名</th>
+<th>仓库</th>
+<th style="text-align: right;">Stars</th>
+<th>归档</th>
+<th>与本站的适用性</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><a
+href="https://github.com/donnemartin/system-design-primer">donnemartin/system-design-primer</a></td>
+<td style="text-align: right;">380238</td>
+<td>否</td>
+<td>后端系统设计面试，不是视觉系统；排除</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><a
+href="https://github.com/VoltAgent/awesome-design-md">VoltAgent/awesome-design-md</a></td>
+<td style="text-align: right;">139859</td>
+<td>否</td>
+<td>品牌系统资料汇编；只作线索</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><a
+href="https://github.com/Leonxlnx/taste-skill">Leonxlnx/taste-skill</a></td>
+<td style="text-align: right;">128812</td>
+<td>否</td>
+<td>面向代理的设计方法；不是 UI 组件库</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><a
+href="https://github.com/mui/material-ui">mui/material-ui</a></td>
+<td style="text-align: right;">99484</td>
+<td>否</td>
+<td>React 组件及表单状态参考</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><a
+href="https://github.com/saadeghi/daisyui">saadeghi/daisyui</a></td>
+<td style="text-align: right;">43192</td>
+<td>否</td>
+<td>Tailwind 组件样式；技术栈不直接匹配</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><a
+href="https://github.com/chakra-ui/chakra-ui">chakra-ui/chakra-ui</a></td>
+<td style="text-align: right;">40796</td>
+<td>否</td>
+<td>React 组件系统；技术栈不直接匹配</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td><a
+href="https://github.com/onlook-dev/onlook">onlook-dev/onlook</a></td>
+<td style="text-align: right;">28300</td>
+<td>否</td>
+<td>设计开发工具；并非界面规范本身</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td><a
+href="https://github.com/pedronauck/docz">pedronauck/docz</a></td>
+<td style="text-align: right;">23551</td>
+<td>是</td>
+<td>文档工具；已归档</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td><a
+href="https://github.com/gztchan/awesome-design">gztchan/awesome-design</a></td>
+<td style="text-align: right;">17899</td>
+<td>否</td>
+<td>设计资源汇编；非一手规范</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td><a href="https://github.com/stenciljs/core">stenciljs/core</a></td>
+<td style="text-align: right;">13168</td>
+<td>否</td>
+<td>Web Components 工具链；非本次必需</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td><a href="https://github.com/primer/css">primer/css</a></td>
+<td style="text-align: right;">13068</td>
+<td>否</td>
+<td>CSS 组件与 GitHub 设计体系</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td><a
+href="https://github.com/markmead/hyperui">markmead/hyperui</a></td>
+<td style="text-align: right;">12294</td>
+<td>否</td>
+<td>Tailwind 组件；选型需对照技术栈</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td><a href="https://github.com/jdan/98.css">jdan/98.css</a></td>
+<td style="text-align: right;">11670</td>
+<td>否</td>
+<td>旧式 Windows 美学，不符合本任务方向</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td><a href="https://github.com/mui/base-ui">mui/base-ui</a></td>
+<td style="text-align: right;">11629</td>
+<td>否</td>
+<td>无样式可访问组件；借鉴状态与语义</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td><a
+href="https://github.com/material-components/material-web">material-components/material-web</a></td>
+<td style="text-align: right;">11537</td>
+<td>否</td>
+<td>Material Web 组件；审阅语义和状态</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td><a
+href="https://github.com/DouyinFE/semi-design">DouyinFE/semi-design</a></td>
+<td style="text-align: right;">10714</td>
+<td>否</td>
+<td>设计系统与 React 组件；参考组件状态</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td><a
+href="https://github.com/akveo/react-native-ui-kitten">akveo/react-native-ui-kitten</a></td>
+<td style="text-align: right;">10670</td>
+<td>否</td>
+<td>移动端 React Native 库，不直接适用网页</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td><a
+href="https://github.com/carbon-design-system/carbon">carbon-design-system/carbon</a></td>
+<td style="text-align: right;">9690</td>
+<td>否</td>
+<td>IBM Carbon；动效与信息可视化规则</td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td><a
+href="https://github.com/themesberg/flowbite">themesberg/flowbite</a></td>
+<td style="text-align: right;">9415</td>
+<td>否</td>
+<td>Tailwind 组件；技术栈不直接匹配</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td><a href="https://github.com/nuejs/nue">nuejs/nue</a></td>
+<td style="text-align: right;">8799</td>
+<td>否</td>
+<td>网站构建工具；非组件规范</td>
+</tr>
+<tr>
+<td style="text-align: right;">21</td>
+<td><a
+href="https://github.com/grommet/grommet">grommet/grommet</a></td>
+<td style="text-align: right;">8350</td>
+<td>否</td>
+<td>React 组件及无障碍参考</td>
+</tr>
+<tr>
+<td style="text-align: right;">22</td>
+<td><a
+href="https://github.com/dickwu/apple-design-skill">dickwu/apple-design-skill</a></td>
+<td style="text-align: right;">8025</td>
+<td>否</td>
+<td>Apple HIG 评审工具；不是 Apple 原规范</td>
+</tr>
+<tr>
+<td style="text-align: right;">23</td>
+<td><a
+href="https://github.com/rebassjs/rebass">rebassjs/rebass</a></td>
+<td style="text-align: right;">7896</td>
+<td>否</td>
+<td>React 基础组件；技术栈不直接匹配</td>
+</tr>
+<tr>
+<td style="text-align: right;">24</td>
+<td><a
+href="https://github.com/react95-io/React95">react95-io/React95</a></td>
+<td style="text-align: right;">7310</td>
+<td>否</td>
+<td>复古 Windows 界面，不符本任务审美</td>
+</tr>
+<tr>
+<td style="text-align: right;">25</td>
+<td><a href="https://github.com/unovue/reka-ui">unovue/reka-ui</a></td>
+<td style="text-align: right;">7005</td>
+<td>否</td>
+<td>无样式 Vue 组件；参考交互语义</td>
+</tr>
+<tr>
+<td style="text-align: right;">26</td>
+<td><a href="https://github.com/elastic/eui">elastic/eui</a></td>
+<td style="text-align: right;">6388</td>
+<td>否</td>
+<td>Elastic 组件系统；参考数据界面</td>
+</tr>
+<tr>
+<td style="text-align: right;">27</td>
+<td><a
+href="https://github.com/vmware-archive/clarity">vmware-archive/clarity</a></td>
+<td style="text-align: right;">6380</td>
+<td>是</td>
+<td>已归档；不作为当前依赖首选</td>
+</tr>
+<tr>
+<td style="text-align: right;">28</td>
+<td><a
+href="https://github.com/nateherkai/scroll-craft">nateherkai/scroll-craft</a></td>
+<td style="text-align: right;">6321</td>
+<td>否</td>
+<td>滚动表现的代理工具；应警惕过度动效</td>
+</tr>
+<tr>
+<td style="text-align: right;">29</td>
+<td><a
+href="https://github.com/chakra-ui/panda">chakra-ui/panda</a></td>
+<td style="text-align: right;">6273</td>
+<td>否</td>
+<td>CSS-in-JS 工具；本次无构建需求</td>
+</tr>
+<tr>
+<td style="text-align: right;">30</td>
+<td><a
+href="https://github.com/Shopify/polaris-react-archive">Shopify/polaris-react-archive</a></td>
+<td style="text-align: right;">6144</td>
+<td>是</td>
+<td>已归档；历史参考，勿当现行系统</td>
+</tr>
+<tr>
+<td style="text-align: right;">31</td>
+<td><a
+href="https://github.com/Appllama/appllama-skills">Appllama/appllama-skills</a></td>
+<td style="text-align: right;">6105</td>
+<td>否</td>
+<td>设计代理资源；非一手规范</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td><a
+href="https://github.com/skeletonlabs/skeleton">skeletonlabs/skeleton</a></td>
+<td style="text-align: right;">6100</td>
+<td>否</td>
+<td>Tailwind 组件系统；技术栈不匹配</td>
+</tr>
+<tr>
+<td style="text-align: right;">33</td>
+<td><a
+href="https://github.com/basscss/basscss">basscss/basscss</a></td>
+<td style="text-align: right;">5895</td>
+<td>否</td>
+<td>原子 CSS 工具；参考间距而非照搬</td>
+</tr>
+<tr>
+<td style="text-align: right;">34</td>
+<td><a
+href="https://github.com/arco-design/arco-design">arco-design/arco-design</a></td>
+<td style="text-align: right;">5789</td>
+<td>否</td>
+<td>React 组件系统；参考交互状态</td>
+</tr>
+<tr>
+<td style="text-align: right;">35</td>
+<td><a href="https://github.com/chakra-ui/ark">chakra-ui/ark</a></td>
+<td style="text-align: right;">5510</td>
+<td>否</td>
+<td>无样式跨框架组件；参考语义</td>
+</tr>
+<tr>
+<td style="text-align: right;">36</td>
+<td><a
+href="https://github.com/system-ui/theme-ui">system-ui/theme-ui</a></td>
+<td style="text-align: right;">5411</td>
+<td>否</td>
+<td>React 主题系统；参考一致性</td>
+</tr>
+<tr>
+<td style="text-align: right;">37</td>
+<td><a
+href="https://github.com/gluestack/gluestack-ui">gluestack/gluestack-ui</a></td>
+<td style="text-align: right;">5388</td>
+<td>否</td>
+<td>React/Native 组件；技术栈不直接匹配</td>
+</tr>
+<tr>
+<td style="text-align: right;">38</td>
+<td><a
+href="https://github.com/Manavarya09/design-extract">Manavarya09/design-extract</a></td>
+<td style="text-align: right;">5317</td>
+<td>否</td>
+<td>视觉 token 提取工具；需核对来源许可</td>
+</tr>
+<tr>
+<td style="text-align: right;">39</td>
+<td><a
+href="https://github.com/VoltAgent/awesome-claude-design">VoltAgent/awesome-claude-design</a></td>
+<td style="text-align: right;">4847</td>
+<td>否</td>
+<td>品牌样式资料汇编，非原作者规范</td>
+</tr>
+<tr>
+<td style="text-align: right;">40</td>
+<td><a
+href="https://github.com/alibaba-fusion/next">alibaba-fusion/next</a></td>
+<td style="text-align: right;">4680</td>
+<td>否</td>
+<td>React 组件系统；技术栈不直接匹配</td>
+</tr>
+<tr>
+<td style="text-align: right;">41</td>
+<td><a href="https://github.com/oil-oil/oil-ui">oil-oil/oil-ui</a></td>
+<td style="text-align: right;">4575</td>
+<td>否</td>
+<td>设计代理工具；不是组件规范</td>
+</tr>
+<tr>
+<td style="text-align: right;">42</td>
+<td><a
+href="https://github.com/geist-org/geist-ui">geist-org/geist-ui</a></td>
+<td style="text-align: right;">4541</td>
+<td>是</td>
+<td>已归档；不作为当前依赖首选</td>
+</tr>
+<tr>
+<td style="text-align: right;">43</td>
+<td><a
+href="https://github.com/pinterest/gestalt">pinterest/gestalt</a></td>
+<td style="text-align: right;">4388</td>
+<td>否</td>
+<td>Pinterest React 系统；参考图片编排</td>
+</tr>
+<tr>
+<td style="text-align: right;">44</td>
+<td><a
+href="https://github.com/dembrandt/dembrandt">dembrandt/dembrandt</a></td>
+<td style="text-align: right;">4186</td>
+<td>否</td>
+<td>token 提取工具；不是设计质量证明</td>
+</tr>
+<tr>
+<td style="text-align: right;">45</td>
+<td><a
+href="https://github.com/bergside/awesome-design-skills">bergside/awesome-design-skills</a></td>
+<td style="text-align: right;">4035</td>
+<td>否</td>
+<td>技能汇编；非原始规范</td>
+</tr>
+<tr>
+<td style="text-align: right;">46</td>
+<td><a
+href="https://github.com/sakofchit/system.css">sakofchit/system.css</a></td>
+<td style="text-align: right;">3955</td>
+<td>否</td>
+<td>复古 Apple 样式；不等于现代 Apple HIG</td>
+</tr>
+<tr>
+<td style="text-align: right;">47</td>
+<td><a href="https://github.com/primer/react">primer/react</a></td>
+<td style="text-align: right;">3954</td>
+<td>否</td>
+<td>GitHub Primer React 组件；参考状态</td>
+</tr>
+<tr>
+<td style="text-align: right;">48</td>
+<td><a
+href="https://github.com/youneslaaroussi/ui-buttons">youneslaaroussi/ui-buttons</a></td>
+<td style="text-align: right;">3879</td>
+<td>否</td>
+<td>按钮样例；逐项检查可访问性</td>
+</tr>
+<tr>
+<td style="text-align: right;">49</td>
+<td><a href="https://github.com/shadcn-ui/lint">shadcn-ui/lint</a></td>
+<td style="text-align: right;">3853</td>
+<td>否</td>
+<td>规则检查工具；非视觉规范</td>
+</tr>
+<tr>
+<td style="text-align: right;">50</td>
+<td><a
+href="https://github.com/React95/React95">React95/React95</a></td>
+<td style="text-align: right;">3851</td>
+<td>否</td>
+<td>复古 Windows React 组件；不符本任务方向</td>
+</tr>
+</tbody>
+</table>
+<h2 id="动效库补充候选前-10-原榜">动效库补充候选：前 10 原榜</h2>
+<p>检索日 2026-12-13；GitHub 仓库搜索
+<code>topic:animation-library</code>，按 Star 降序取前
+10，不排除不同平台与已归档项。<a
+href="https://github.com/search?q=topic%3Aanimation-library&amp;type=repositories&amp;s=stars&amp;o=desc">查看原榜</a>。此为补充候选，不与前面的设计系统榜混排，也不意味着建议为静态网站安装依赖。</p>
+<table>
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 21%" />
+<col style="width: 28%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>仓库</th>
+<th style="text-align: right;">Stars</th>
+<th>官方描述摘要</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><a
+href="https://github.com/pmndrs/react-spring">pmndrs/react-spring</a></td>
+<td style="text-align: right;">29381</td>
+<td>✌️ A spring physics based React animation library</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><a href="https://github.com/microsoft/fast">microsoft/fast</a></td>
+<td style="text-align: right;">9698</td>
+<td>The adaptive interface system for modern web experiences.</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><a
+href="https://github.com/aholachek/react-flip-toolkit">aholachek/react-flip-toolkit</a></td>
+<td style="text-align: right;">4184</td>
+<td>A lightweight magic-move library for configurable layout
+transitions</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><a
+href="https://github.com/shoheiyokoyama/Gemini">shoheiyokoyama/Gemini</a></td>
+<td style="text-align: right;">3308</td>
+<td>Gemini is rich scroll based animation framework for iOS, written in
+Swift.</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><a
+href="https://github.com/jogboms/flutter_spinkit">jogboms/flutter_spinkit</a></td>
+<td style="text-align: right;">3146</td>
+<td>✨ A collection of loading indicators animated with flutter. Heavily
+Inspired by http://tobiasahlin.com/spinkit.</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><a
+href="https://github.com/OCNYang/Android-Animation-Set">OCNYang/Android-Animation-Set</a></td>
+<td style="text-align: right;">3129</td>
+<td>:books: Android 所有动画系列详尽教程。 Explain all animations in
+Android.</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td><a
+href="https://github.com/merri-ment/lazy-line-painter">merri-ment/lazy-line-painter</a></td>
+<td style="text-align: right;">1977</td>
+<td>Lazy Line Painter - A Modern JS library for SVG path animation</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td><a href="https://github.com/Martz90/vivify">Martz90/vivify</a></td>
+<td style="text-align: right;">1671</td>
+<td>Vivify is free CSS animation library.</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td><a
+href="https://github.com/yysskk/SwipeMenuViewController">yysskk/SwipeMenuViewController</a></td>
+<td style="text-align: right;">1276</td>
+<td>Swipe-based paging UI for iOS</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td><a
+href="https://github.com/triggerjs/trigger">triggerjs/trigger</a></td>
+<td style="text-align: right;">1258</td>
+<td>A library for creating scroll-based animation with HTML attributes
+and CSS variables.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="深读的原始规范与可迁移验收">深读的原始规范与可迁移验收</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>来源</th>
+<th>可核查做法</th>
+<th>迁移到本站</th>
+<th>边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a
+href="https://www.carbondesignsystem.com/building-blocks/foundations/motion/overview">IBM
+Carbon Motion</a>、<a
+href="https://www.carbondesignsystem.com/building-blocks/foundations/color/overview">Carbon
+Color</a></td>
+<td>区分任务型和表现型动效；变化距离影响时长；信息图应考虑对比。</td>
+<td>动效说明状态与关系、尊重减少动态效果；图中直接标数值与分类，不只靠颜色。</td>
+<td>不把其企业产品的色值和动画时长直接规定为本网站标准。</td>
+</tr>
+<tr>
+<td><a
+href="https://primer.style/accessibility/design-guidance/motion-and-animation/">GitHub
+Primer Motion</a></td>
+<td>信息性动效提供等价文字；装饰性动效克制，尊重 reduced motion。</td>
+<td>工作流路径始终以文字可读；无滚动绑架或必须观看的入场动画；测试
+reduced motion。</td>
+<td>此为 Primer 的可访问性指导，不等于该页面已经经过残障用户测试。</td>
+</tr>
+<tr>
+<td><a href="https://mui.com/material-ui/react-text-field/">Material UI
+Text Field</a>、<a
+href="https://mui.com/material-ui/getting-started/accessibility/">MUI
+无障碍报告</a></td>
+<td>输入应连接标签、提示与错误；组件库本身不能保证整个产品无障碍。</td>
+<td>保留计算器标签、错误信息、数值与焦点状态；键盘复测。</td>
+<td>MUI 具体组件为 React，本项目无需为模仿外观引入框架。</td>
+</tr>
+<tr>
+<td><a href="https://base-ui.com/react/components/accordion">Base UI
+Accordion</a></td>
+<td>折叠组件使用语义化触发器和状态。</td>
+<td>保持思维模型的键盘可达与展开状态；不牺牲原有内容。</td>
+<td>不需要安装 Base UI；代码仍须在本站验证。</td>
+</tr>
+<tr>
+<td><a
+href="https://developer.apple.com/design/human-interface-guidelines/motion">Apple
+Motion</a>、<a
+href="https://developer.apple.com/design/human-interface-guidelines/layout">Apple
+Layout</a></td>
+<td>动效应有目的、简短，并适应减少动态效果；布局强调对齐和相关内容分组。</td>
+<td>参考克制、清晰的层级；让图片承担说明任务，适配窄屏。</td>
+<td>Apple HIG 不是网页的版权素材授权，不复制其商标或界面。</td>
+</tr>
+</tbody>
+</table>
+<p>参考仓库默认分支提交快照（2026-12-13，非依赖安装版本）：<a
+href="https://github.com/mui/material-ui/tree/80a244c2b8961d996240b64d9c846ac48b2a3839">MUI</a>、<a
+href="https://github.com/primer/css/tree/267137cfb1b574abeab0b3d151ca70588640c0b5">Primer
+CSS</a>、<a
+href="https://github.com/carbon-design-system/carbon/tree/12aca42f07552e103fb8923144773aeadcf937bd">Carbon</a>、<a
+href="https://github.com/mui/base-ui/tree/19b7d18e0f9c7eade1a13db9e14c1a0ac218af6d">Base
+UI</a>、<a
+href="https://github.com/unovue/reka-ui/tree/cd80fa2cce08164deaabf4779f9be163dce2397f">Reka
+UI</a>。链接指向的文档页面可能继续更新。</p>
+<h2 id="建议的可观察验收">建议的可观察验收</h2>
+<ol type="1">
+<li>首屏图片清晰表达餐食探索主题；经营流程、成本与产能图应辅助理解而非仅装饰，合成视觉不得被误认为真实摊位或收入事实。</li>
+<li>首页、指南与已有研究链接及计算器保持可用；桌面与窄屏检查文字裁切、水平溢出和图片加载失败的替代内容。</li>
+<li>对工作流分支和计算反馈使用短而目的明确的动效；设置 reduced-motion
+时不依赖动画理解信息，键盘焦点清晰。</li>
+<li>图片文件体积与加载行为记录实测；不能把离线压缩或本机测量等同真实线上体验。</li>
+<li>不将 GitHub Stars
+当做视觉质量或安全许可背书；外部素材必须单独核实许可。</li>
+</ol>
+</body>
+</html>

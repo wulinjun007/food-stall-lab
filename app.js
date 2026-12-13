@@ -37,3 +37,26 @@ const fmt=(n)=>new Intl.NumberFormat('zh-CN',{minimumFractionDigits:2,maximumFra
 function calculate(){const names=['price','ingredients','waste','variable','fixed','labor','sold','capacity'];const missing=names.some(n=>form.elements[n].value.trim()===''||!Number.isFinite(number(n))||number(n)<0);const waste=number('waste');if(missing||waste>=100||!Number.isInteger(number('sold'))||!Number.isInteger(number('capacity'))){document.querySelector('#contribution').textContent='—';document.querySelector('#break-even').textContent='—';document.querySelector('#daily').textContent='—';document.querySelector('#calc-note').textContent='请输入非负数字，损耗率必须小于 100%，销量和产能必须为整数。';return}const price=number('price'),ingredients=number('ingredients'),variable=number('variable'),fixed=number('fixed'),labor=number('labor'),sold=number('sold'),capacity=number('capacity');const contribution=price-ingredients/(1-waste/100)-variable;const daily=contribution*sold-fixed-labor;const costs=fixed+labor;const ratio=contribution>0?costs/contribution:0;const minimum=costs===0?0:contribution>0?Math.ceil(ratio-Number.EPSILON*Math.max(1,ratio)*4):null;document.querySelector('#contribution').textContent='¥'+fmt(contribution);document.querySelector('#break-even').textContent=minimum===null?'无法保本':String(minimum);document.querySelector('#daily').textContent='¥'+fmt(daily);let messages=[];if(contribution<=0)messages.push(costs===0?'固定及人工成本为零时，零销量是账面收支相等；单份贡献不为正，不代表经营可盈利。':'单份贡献不为正，按当前假设增加销量不能覆盖正的固定和人工成本。');if(sold>capacity)messages.push('预计售出超过可交付上限，请调整销量或重新核实产能。');if(minimum!==null&&minimum>capacity)messages.push('理论保本销量超过当前产能。');if(!messages.length)messages.push('这是静态测算；请用实测损耗、退款与总工时复核。');document.querySelector('#calc-note').textContent=messages.join(' ')}
 form.addEventListener('input',calculate);calculate();
 document.querySelector('#copy-requirement').addEventListener('click',async()=>{const status=document.querySelector('#copy-status');const text=document.querySelector('.rewrite>div:nth-child(2)>p').textContent;try{await navigator.clipboard.writeText(text);status.textContent=' 已复制';}catch(e){status.textContent=' 无法自动复制，请选中上方文字手动复制。'}});
+
+// The photograph is an illustrative asset, with the original drawing as an offline fallback.
+const sceneImage=document.querySelector('#hero-scene');
+const fallbackScene=document.querySelector('#hero-fallback');
+function showSceneFallback(){sceneImage.hidden=true;fallbackScene.hidden=false}
+sceneImage.addEventListener('error',showSceneFallback);
+if(sceneImage.complete&&!sceneImage.naturalWidth)showSceneFallback();
+
+// Bars compare absolute amounts at a common scale; text preserves the sign for losses.
+function updateCostChart(){
+  const fields=['price','ingredients','waste','variable','fixed','labor','sold','capacity'];
+  const bad=fields.some(n=>form.elements[n].value.trim()===''||!Number.isFinite(number(n))||number(n)<0)||number('waste')>=100||!Number.isInteger(number('sold'))||!Number.isInteger(number('capacity'));
+  const names=['price','cost','contribution'];
+  if(bad){names.forEach(n=>{document.querySelector('#bar-'+n).style.width='0%';document.querySelector('#bar-'+n+'-value').textContent='—'});return}
+  const price=number('price');
+  const cost=number('ingredients')/(1-number('waste')/100)+number('variable');
+  const contribution=price-cost;
+  const scale=Math.max(price,cost,Math.abs(contribution),.01);
+  const values={price,cost,contribution};
+  names.forEach(n=>{const value=values[n];const bar=document.querySelector('#bar-'+n);bar.style.width=(100*Math.abs(value)/scale)+'%';bar.classList.toggle('negative',value<0);document.querySelector('#bar-'+n+'-value').textContent=(value<0?'−¥':'¥')+fmt(Math.abs(value))});
+}
+form.addEventListener('input',updateCostChart);
+updateCostChart();
