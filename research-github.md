@@ -4,7 +4,7 @@
 
 样本核算结果：7 天销量 **210 份**；单价 25 元，单位可变成本 9 + 1 + 2 + 1 = 13 元，单位贡献 **12 元**；日固定费用 360 元，日盈亏平衡销量 **30 份**。7 天收入 **5,250 元**、可变成本 **2,730 元**、贡献总额 **2,520 元**、固定费用 **2,520 元**，两者相抵后为 **0 元**。这是按样本列出的成本计算的模拟结果，不是完整会计净利润或真实经营表现。
 
-本次为 README 与仓库元数据核验，**没有运行任何模型、真实交易、代理交接或故障恢复**；下列是待验证初筛，不是完整的 20 项实测排行。通用框架和本地模型服务只承接部分环节。代码、业务许可、收费、部署环境、实际模型调用位置与外发数据，使用前分别核查。
+本次初筛依据 README 与仓库元数据；另用本地模型和 Agno 做了有限试跑。**没有进行真实交易，也没有验证完整代理交接或故障恢复**；下列是待验证初筛，不是完整的 20 项实测排行。通用框架和本地模型服务只承接部分环节。代码、业务许可、收费、部署环境、实际模型调用位置与外发数据，使用前分别核查。
 
 候选取自仓库搜索与已知项目的 README 复核。实际查询包括英文 `restaurant point of sale`、`topic:ai-agent`，以及中文 `餐饮 管理`、`本地 智能体 工作流`；后两项分别按 Star 降序查看前 10。中文结果中 [fuint](https://github.com/fushengqian/fuint) 和 [fuintCatering](https://github.com/fushengqian/fuintCatering) 提供本土餐饮收银候选，但尚未验证能否免费部署、是否适合摆摊或 AI 协作，未纳入上方代理初筛。排除已归档且未提供持续维护证据的 Flowise、AutoGen 和 TaskWeaver，补入只覆盖局部阶段的框架。候选并非覆盖全部 GitHub 项目。
 
@@ -14,7 +14,7 @@
 |---:|---|---|---:|---|
 | 1 | [n8n-io/n8n](https://github.com/n8n-io/n8n) | 7 / 8 / 8 / 7 | 7.5 | README 可见；未试跑 |
 | 2 | [langgenius/dify](https://github.com/langgenius/dify) | 7 / 8 / 7 / 7 | 7.3 | README 可见；未试跑 |
-| 3 | [agno-agi/agno](https://github.com/agno-agi/agno) | 6 / 7 / 9 / 8 | 7.1 | README 可见；未试跑 |
+| 3 | [agno-agi/agno](https://github.com/agno-agi/agno) | 6 / 7 / 9 / 8 | 7.1 | 有限试跑；交接未完成 |
 | 4 | [langflow-ai/langflow](https://github.com/langflow-ai/langflow) | 6 / 8 / 6 / 8 | 6.8 | README 可见；未试跑 |
 | 5 | [langchain-ai/langgraph](https://github.com/langchain-ai/langgraph) | 5 / 7 / 9 / 8 | 6.7 | README 可见；未试跑 |
 | 6 | [activepieces/activepieces](https://github.com/activepieces/activepieces) | 7 / 7 / 6 / 6 | 6.7 | README 可见；未试跑 |
@@ -35,7 +35,7 @@
 
 ## 逐项机制示意与复现入口
 
-下列图均为根据 README 用中文重绘的**机制示意**，不是官方界面截图。演示任务和失败分支尚未执行；检出命令只取得指定代码，并不等于安装完成或通过测试。随后打开该项目 README 按当前环境安装，输入统一样本，逐项人工核验算术、模型位置与异常恢复。所有仓库均未接入真实订单。20 个固定提交均通过 GitHub API 读取到 README 且 Blob SHA 与记录一致；20 个远端中 19 个在当前环境 `git ls-remote` 成功，Ollama 因环境中的镜像重写返回 403，故其检出命令目前未能在本环境验证。
+下列图均为根据 README 用中文重绘的**机制示意**，不是官方界面截图。除后文所述本地模型与 Agno 的有限试跑外，演示任务及失败恢复分支尚未完成验证；检出命令只取得指定代码，并不等于安装完成或通过测试。随后打开该项目 README 按当前环境安装，输入统一样本，逐项人工核验算术、模型位置与异常恢复。所有仓库均未接入真实订单。20 个固定提交均通过 GitHub API 读取到 README 且 Blob SHA 与记录一致；20 个远端中 19 个在当前环境 `git ls-remote` 成功，Ollama 因环境中的镜像重写返回 403，故其检出命令目前未能在本环境验证。
 
 ### 1. [n8n-io/n8n](https://github.com/n8n-io/n8n)
 

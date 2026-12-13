@@ -199,8 +199,8 @@ CSV</a>。输入包含日期、品类、销量、售价、原料、包材、配�
 元</strong>、贡献总额 <strong>2,520 元</strong>、固定费用 <strong>2,520
 元</strong>，两者相抵后为 <strong>0
 元</strong>。这是按样本列出的成本计算的模拟结果，不是完整会计净利润或真实经营表现。</p>
-<p>本次为 README
-与仓库元数据核验，<strong>没有运行任何模型、真实交易、代理交接或故障恢复</strong>；下列是待验证初筛，不是完整的
+<p>本次初筛依据 README 与仓库元数据；另用本地模型和 Agno
+做了有限试跑。<strong>没有进行真实交易，也没有验证完整代理交接或故障恢复</strong>；下列是待验证初筛，不是完整的
 20
 项实测排行。通用框架和本地模型服务只承接部分环节。代码、业务许可、收费、部署环境、实际模型调用位置与外发数据，使用前分别核查。</p>
 <p>候选取自仓库搜索与已知项目的 README 复核。实际查询包括英文
@@ -258,7 +258,7 @@ href="https://github.com/langgenius/dify">langgenius/dify</a></td>
 <td><a href="https://github.com/agno-agi/agno">agno-agi/agno</a></td>
 <td>6 / 7 / 9 / 8</td>
 <td style="text-align: right;">7.1</td>
-<td>README 可见；未试跑</td>
+<td>有限试跑；交接未完成</td>
 </tr>
 <tr>
 <td style="text-align: right;">4</td>
@@ -398,7 +398,9 @@ href="https://github.com/OpenHands/OpenHands">OpenHands/OpenHands</a></td>
 </table>
 <h2 id="逐项机制示意与复现入口">逐项机制示意与复现入口</h2>
 <p>下列图均为根据 README
-用中文重绘的<strong>机制示意</strong>，不是官方界面截图。演示任务和失败分支尚未执行；检出命令只取得指定代码，并不等于安装完成或通过测试。随后打开该项目
+用中文重绘的<strong>机制示意</strong>，不是官方界面截图。除后文所述本地模型与
+Agno
+的有限试跑外，演示任务及失败恢复分支尚未完成验证；检出命令只取得指定代码，并不等于安装完成或通过测试。随后打开该项目
 README
 按当前环境安装，输入统一样本，逐项人工核验算术、模型位置与异常恢复。所有仓库均未接入真实订单。20
 个固定提交均通过 GitHub API 读取到 README 且 Blob SHA 与记录一致；20
