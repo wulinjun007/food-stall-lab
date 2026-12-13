@@ -31,7 +31,7 @@
 | 17 | [camel-ai/camel](https://github.com/camel-ai/camel) | 4 / 6 / 6 / 8 | 5.4 | README 可见；未试跑 |
 | 18 | [microsoft/semantic-kernel](https://github.com/microsoft/semantic-kernel) | 4 / 6 / 5 / 8 | 5.2 | README 可见；未试跑 |
 | 19 | [OpenHands/OpenHands](https://github.com/OpenHands/OpenHands) | 3 / 7 / 5 / 8 | 5.1 | README 可见；未试跑 |
-| 20 | [ollama/ollama](https://github.com/ollama/ollama) | 3 / 8 / 3 / 8 | 5.0 | README 可见；未试跑 |
+| 20 | [ollama/ollama](https://github.com/ollama/ollama) | 3 / 8 / 3 / 8 | 5.0 | 本地推理试跑；非编排验证 |
 
 ## 逐项机制示意与复现入口
 
@@ -69,7 +69,7 @@ git checkout 1e17da8bd1b4d160431a9d9cee933c7acf0b91d5
 
 **机制示意：** `脱敏销售 CSV → 按角色组织代理，保留暂停和恢复状态 → 人工核对 → 复盘／备货草稿`
 
-依据：[固定版本 README](https://github.com/agno-agi/agno/blob/e699dd45f12f5f54b4570b9571e353c45611db53/README.md)（README 文件 Blob SHA `5d0d4b7a149df35a1cbbe6c3cb6db51022f04405`）；仓库默认分支提交 `e699dd45f12f5f54b4570b9571e353c45611db53`；许可识别 `Apache-2.0`。README 声称团队、工作流、恢复及审批；本案例未运行。证据等级：源码或文档可见；实际效果、运行时间与人工修改量未验证。
+依据：[固定版本 README](https://github.com/agno-agi/agno/blob/e699dd45f12f5f54b4570b9571e353c45611db53/README.md)（README 文件 Blob SHA `5d0d4b7a149df35a1cbbe6c3cb6db51022f04405`）；仓库默认分支提交 `e699dd45f12f5f54b4570b9571e353c45611db53`；许可识别 `Apache-2.0`。README 声称团队、工作流、恢复及审批；本案例进行了限时尝试，完整交接未完成，详见试跑记录。证据等级：源码或文档可见、实测受限。
 
 ```bash
 git clone https://github.com/agno-agi/agno.git
