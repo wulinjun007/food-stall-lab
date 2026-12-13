@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>核验记录</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="research.css" />
+</head>
+<body>
+<a class="back" href="./">← 返回一餐计划</a>
+<header id="title-block-header">
+<h1 class="title">核验记录</h1>
+</header>
+<h1 id="任务约定与核验记录">任务约定与核验记录</h1>
+<p>日期：2026-12-13（北京时间）。读者为探索餐食、净菜与创意摆摊的个人；目的为判断顾客、合法性、食安、单位经济、产能与下一步实验。城市、预算、目标顾客和真实经营数据未知。输入来自用户图片与八项文字要求，图片尾部截断，未补写。新增付费：0
+元；模型 token 无平台可测统计。网站只含虚构样本和公开资料。</p>
+<h2 id="对标与来源">对标与来源</h2>
+<ul>
+<li><a href="agent-top20.md">GitHub agent workflow 星标前
+20</a>：2026-12-13 检索，搜索 <code>agent workflow</code>，Star
+降序；Star 是发现线索，不是质量评级。</li>
+<li><a href="github-research.html">餐饮 POS 星标前 20 与 20 项 Agent
+工作流初筛</a>：另记录 <code>restaurant point of sale</code>
+原榜、四项权重和每项证据、版本、机制示意。初筛不等于实测排名。</li>
+<li>Apple
+布局指南用于响应式结构；食品安全法、餐饮服务食品安全操作规范、WHO、NEA、USDA
+和 WRAP
+等作为各自地域与用途内的一手资料。来源链接和适用边界在首页与决策指南中。</li>
+</ul>
+<h2 id="逐项结果">逐项结果</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>需求</th>
+<th>检查</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主页面与经营指南</td>
+<td>本地 Chrome 打开首页，审阅正文；独立 HTML 检查全部本地引用</td>
+<td>通过；未进行真实读者试读</td>
+</tr>
+<tr>
+<td>成本计算</td>
+<td>默认 25−9/(1−10%)−2=13 元，240÷13 向上取整为 19；网页显示贡献
+13、保本 19、日结余 150。售价设 0 后显示贡献 −12、无法保本、日结余
+−600</td>
+<td>浏览器实测通过；此模型未自动计入未填费用</td>
+</tr>
+<tr>
+<td>页面尺寸</td>
+<td>Chrome 在约 375 CSS 像素宽浏览器下检查计算器；文档 scrollWidth 与
+clientWidth 同为 375</td>
+<td>检查通过；未覆盖所有设备</td>
+</tr>
+<tr>
+<td>AI 流程三条路径</td>
+<td>浏览器切换正常、模型超时和人工退回</td>
+<td>示意交互通过；不代表后台真实恢复</td>
+</tr>
+<tr>
+<td>20 个项目</td>
+<td>README、仓库元数据及固定版本核对，分数和同分排序复算</td>
+<td>初筛完成；不代表 20 个完整试跑，也没有 20
+张真实截图，图为机制示意</td>
+</tr>
+<tr>
+<td>模型基线与前三项目</td>
+<td>两次本地 qwen3:4b 样例；Agno 限时尝试；检查 n8n/Dify 条件</td>
+<td>一次算错；另一次 CSV 算术正确但格式不符；Agno 交接未完成；n8n/Dify
+未运行，远程混用、恢复和人工退回未验证。详见项目对照与基线记录</td>
+</tr>
+<tr>
+<td>系统性能分析</td>
+<td>读取实际源文件、测离线压缩与本机 HTTP；给验证方案</td>
+<td>仅本机初步分析，不代表真实线上或已实现 100 倍，未做性能代码改造</td>
+</tr>
+<tr>
+<td>安全及地方适用</td>
+<td>对照国家食品安全法、WHO
+与其他一手资料；列出地方、品类、条件未定</td>
+<td>来源可追溯；具体许可证、现场卫生、食安和保质期尚未实地验证</td>
+</tr>
+<tr>
+<td>链接与语法</td>
+<td>解析所有 HTML 的本地资源；node –check app.js 和 python3 -m
+py_compile test_baseline.py</td>
+<td>通过</td>
+</tr>
+<tr>
+<td>真实商业效果</td>
+<td>真实顾客、付费、复购、个人投入与亏损限额</td>
+<td>未验证，示例不代表收益预测</td>
+</tr>
+<tr>
+<td>部署</td>
+<td>发布后检查公开链接</td>
+<td>以实际部署结果为准；本记录先保存本地检查</td>
+</tr>
+</tbody>
+</table>
+<p>五条硬验收线：可取得（本地文件通过，线上以实际部署为准）；可读（自检通过，真实读者未验）；可查（主要来源与项目证据可追）；可维护（静态源码及
+Markdown
+保留）；验收（上表区分实测与未验证）。用户验收：尚未请求或收到明确确认。</p>
+</body>
+</html>

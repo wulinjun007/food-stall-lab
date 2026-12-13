@@ -1,0 +1,17 @@
+{
+  "status": "arithmetic pass; JSON-only format failed",
+  "model": "qwen3:4b",
+  "wall_seconds": 109.11,
+  "actual": {
+    "sales_count": 210,
+    "revenue": 5250,
+    "variable_cost": 2730,
+    "unit_contribution": 12,
+    "fixed_cost": 2520,
+    "balance": 0,
+    "daily_break_even": 30
+  },
+  "prompt": "计算七天总销量、营收、可变成本、单位贡献、固定成本、盈亏以及日盈亏平衡份数，仅依据 CSV，用 JSON 回答。",
+  "human_edits": "人工核对数据与格式，未修改输出",
+  "environment": "本地 Ollama；其他请求同时排队，耗时不可作为模型速度基准"
+}

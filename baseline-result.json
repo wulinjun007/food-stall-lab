@@ -1,0 +1,20 @@
+{
+  "elapsed_seconds": 75.87,
+  "response": {
+    "model": "qwen3:4b",
+    "created_at": "2026-12-13T09:25:29.763304Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"contribution\": 13,\n  \"breakeven_quantity\": 360\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 75854454041,
+    "load_duration": 9025708,
+    "prompt_eval_count": 75,
+    "prompt_eval_cached_count": 3,
+    "prompt_eval_duration": 311515000,
+    "eval_count": 24,
+    "eval_duration": 1200881000
+  }
+}

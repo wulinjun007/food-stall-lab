@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>网站系统分析</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="research.css" />
+</head>
+<body>
+<a class="back" href="./">← 返回一餐计划</a>
+<header id="title-block-header">
+<h1 class="title">网站系统分析</h1>
+</header>
+<h1
+id="新建网站系统分析先测真实瓶颈再讨论-100-倍">新建网站系统分析：先测真实瓶颈，再讨论
+100 倍</h1>
+<p>分析日期：2026-12-13。对象是本次交付的“一餐计划”静态网站，不是尚未提供的外部经营系统。原需求没有指定
+XX
+能力，因此这里选择<strong>首页文档获取时间和初次页面传输量</strong>作为可测例子；它们不能代表用户端完整加载速度、承载能力或真实业务效率。本分析只读取代码和测量，未为性能改造网站。</p>
+<h2 id="现有系统由什么构成">现有系统由什么构成</h2>
+<p>浏览器请求 HTML、CSS、JavaScript；JavaScript 本地生成 20 条思维模型和
+20
+条风险提示，并在输入变化时进行一次常数规模的单位经济计算。流程切换只是前端示意，没有连接模型、数据库、后台订单或持久化服务。GitHub
+Pages 负责静态内容托管；用户输入不发送到服务器，也不保存。GitHub
+项目对照和决策指南为独立页面，不属于首页首屏必需资源。</p>
+<h2 id="实测事实与边界">实测事实与边界</h2>
+<ul>
+<li>读取最终首页文件：<code>index.html</code> 20,134
+字节、<code>style.css</code> 11,771 字节、<code>app.js</code> 8,598
+字节，合计 <strong>40,503 字节</strong>。这只是未压缩文件大小，不是 HTTP
+传输量。</li>
+<li>对三个文件用 Python <code>gzip.compress(..., mtime=0)</code>
+本地压缩，分别为 8,769、3,513、4,341 字节，合计 <strong>16,623
+字节</strong>；相比未压缩减少约
+<strong>59%</strong>。这是离线字节比较，尚未证明 GitHub Pages
+的线上压缩状态、客户端节省时间或服务器 CPU 成本。</li>
+<li>同一台电脑对本机 Python <code>http.server</code> 顺序请求首页 10
+次，包含本地连接和读取响应体，耗时分别为
+17.264、1.022、0.406、0.365、0.272、0.260、0.223、0.269、0.266、0.337
+毫秒，中位数约 <strong>0.305
+毫秒</strong>。首个请求明显更慢。样本少、环境未隔离且没有模拟真实网络；这不是线上响应时间、稳定性测试、浏览器渲染时间或
+p95/p99，也不能当成系统极限。</li>
+<li>浏览器功能核验了默认成本结果、负贡献边界、两个异常分支和移动窄屏无横向溢出；没有测真实用户、弱网、并发、高负载或无障碍工具。</li>
+</ul>
+<h2 id="第一性原理与候选方案">第一性原理与候选方案</h2>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>问题与可质疑的工作</th>
+<th>证据基础</th>
+<th>可能收益及代价</th>
+<th>验证与保留条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>是否必须把全部长内容放进首页？</td>
+<td>当前首页包含大量说明，研究资料已分到独立页面。</td>
+<td>将不常读的长内容拆分可能减少首屏字节；也可能增加二次请求和导航成本。收益未知。</td>
+<td>测同一设备、网络的页面性能和任务完成时间；保留可搜索、键盘可达及所有原文。</td>
+</tr>
+<tr>
+<td>内容是否已在传输层压缩？</td>
+<td>本地离线压缩显示三文件字节数可从 40,503 降到 16,623。</td>
+<td>潜在减少约 59% 原始字节，但实际服务端可能已经压缩，且耗时收益和 CPU
+代价未知。</td>
+<td>读取线上 <code>Content-Encoding</code> 与
+<code>transferSize</code>，冷热缓存各测；仅当确有缺口且不额外占用资源时再比较。</td>
+</tr>
+<tr>
+<td>是否需要在加载时构造全部折叠内容？</td>
+<td>代码首次执行生成 20 个模型及 20 个风险卡片。</td>
+<td>延迟生成可能降低首屏工作，也可能增加实现复杂度，当前未证明这一步是瓶颈。</td>
+<td>先用浏览器性能录制定位脚本和渲染时间，再在相同设备对照；保证键盘、搜索、无障碍与内容完整。</td>
+</tr>
+<tr>
+<td>是否需要模型参与四则运算？</td>
+<td>站内计算器用确定性公式；另一单模型基线曾算错。</td>
+<td>保留本地公式能避免多一次推理调用及随机输出；这说明架构选择，不证明整体业务提速倍数。</td>
+<td>用边界样本及独立手算回归；模型只辅助解释，不决定食安与计算结果。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="为什么不能声称提升-100-倍">为什么不能声称提升 100 倍</h2>
+<p>对于本机测试，100 倍意味着把约 0.305 毫秒的样本中位数压到约 0.003
+毫秒；计时噪声、网络栈、调度和测量方式都可能支配这个尺度，不能据此判断物理极限或收益。更重要的是，本机
+HTTP
+请求中位数并非用户真正等待时间，也未确定需要优化的业务指标。离线压缩减少字节不等于端到端加速
+100
+倍。<strong>现有证据不足以证明可达到该目标，也不足以证明无法在其他明确负载下达到。</strong></p>
+<h2 id="下一轮验证计划">下一轮验证计划</h2>
+<ol type="1">
+<li>明确要优化的是完整加载时间、输入响应、并发吞吐，还是每天完成经营复盘的人工时长；给出基线、工作负载、目标设备和网络。</li>
+<li>采集线上真实缓存状态、网络瀑布、LCP/INP、错误率与设备分布；如无用户数据，使用明确标注的合成场景，不代表实际用户。</li>
+<li>固定代码版本、硬件、网络和输入，做多次冷热缓存对照；记录中位数与尾部、CPU、内存及失败率。</li>
+<li>每次只改变一项，用同一套计算器边界、导航、内容、可访问性和移动端回归测试判断是否牺牲功能或正确性；同时记录工程维护成本。</li>
+<li>对候选分别报告实际绝对值、相对变化与置信范围；如无充分证据或达不到目标，明确停止，不用多个不同口径相乘制造倍数。</li>
+</ol>
+</body>
+</html>

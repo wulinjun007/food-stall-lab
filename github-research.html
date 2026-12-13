@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>GitHub 工作流对照</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="research.css" />
+</head>
+<body>
+<a class="back" href="./">← 返回一餐计划</a>
+<header id="title-block-header">
+<h1 class="title">GitHub 工作流对照</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#餐食净菜与创意摆摊github-工作流初筛与原榜"
+id="toc-餐食净菜与创意摆摊github-工作流初筛与原榜">餐食、净菜与创意摆摊：GitHub
+工作流初筛与原榜</a>
+<ul>
+<li><a href="#逐项机制示意与复现入口"
+id="toc-逐项机制示意与复现入口">逐项机制示意与复现入口</a>
+<ul>
+<li><a href="#n8n-ion8n" id="toc-n8n-ion8n">1. n8n-io/n8n</a></li>
+<li><a href="#langgeniusdify" id="toc-langgeniusdify">2.
+langgenius/dify</a></li>
+<li><a href="#agno-agiagno" id="toc-agno-agiagno">3.
+agno-agi/agno</a></li>
+<li><a href="#langflow-ailangflow" id="toc-langflow-ailangflow">4.
+langflow-ai/langflow</a></li>
+<li><a href="#langchain-ailanggraph" id="toc-langchain-ailanggraph">5.
+langchain-ai/langgraph</a></li>
+<li><a href="#activepiecesactivepieces"
+id="toc-activepiecesactivepieces">6. activepieces/activepieces</a></li>
+<li><a href="#mintplex-labsanything-llm"
+id="toc-mintplex-labsanything-llm">7.
+Mintplex-Labs/anything-llm</a></li>
+<li><a href="#librechat-ailibrechat" id="toc-librechat-ailibrechat">8.
+LibreChat-AI/LibreChat</a></li>
+<li><a href="#crewaiinccrewai" id="toc-crewaiinccrewai">9.
+crewAIInc/crewAI</a></li>
+<li><a href="#iofficeaiaionui" id="toc-iofficeaiaionui">10.
+iOfficeAI/AionUi</a></li>
+<li><a href="#node-rednode-red" id="toc-node-rednode-red">11.
+node-red/node-red</a></li>
+<li><a href="#run-llamallama_index" id="toc-run-llamallama_index">12.
+run-llama/llama_index</a></li>
+<li><a href="#openbmbchatdev" id="toc-openbmbchatdev">13.
+OpenBMB/ChatDev</a></li>
+<li><a href="#deepset-aihaystack" id="toc-deepset-aihaystack">14.
+deepset-ai/haystack</a></li>
+<li><a href="#lobehublobehub" id="toc-lobehublobehub">15.
+lobehub/lobehub</a></li>
+<li><a href="#open-webuiopen-webui" id="toc-open-webuiopen-webui">16.
+open-webui/open-webui</a></li>
+<li><a href="#camel-aicamel" id="toc-camel-aicamel">17.
+camel-ai/camel</a></li>
+<li><a href="#microsoftsemantic-kernel"
+id="toc-microsoftsemantic-kernel">18. microsoft/semantic-kernel</a></li>
+<li><a href="#openhandsopenhands" id="toc-openhandsopenhands">19.
+OpenHands/OpenHands</a></li>
+<li><a href="#ollamaollama" id="toc-ollamaollama">20.
+ollama/ollama</a></li>
+</ul></li>
+<li><a href="#同一样本的本地试跑记录"
+id="toc-同一样本的本地试跑记录">同一样本的本地试跑记录</a></li>
+<li><a href="#分支演示待实测"
+id="toc-分支演示待实测">分支演示：待实测</a></li>
+<li><a href="#餐饮-pos-github-原始前-20-榜"
+id="toc-餐饮-pos-github-原始前-20-榜">餐饮 POS GitHub 原始前 20
+榜</a></li>
+<li><a href="#已知缺口" id="toc-已知缺口">已知缺口</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1
+id="餐食净菜与创意摆摊github-工作流初筛与原榜">餐食、净菜与创意摆摊：GitHub
+工作流初筛与原榜</h1>
+<p>检索日：2026-12-13（北京时间）。统一样题：<a
+href="./synthetic-sales.csv">下载 7 天虚构销售样本
+CSV</a>。输入包含日期、品类、销量、售价、原料、包材、配送、损耗分摊与日固定费用；输出经营复盘、单位贡献和需人工确认的备货清单。通过标准：算术可人工复核、缺失字段明确标注、不自动下单；超时保留已完成结果、重试不重复外部操作须实际测试。</p>
+<p>样本核算结果：7 天销量 <strong>210 份</strong>；单价 25
+元，单位可变成本 9 + 1 + 2 + 1 = 13 元，单位贡献 <strong>12
+元</strong>；日固定费用 360 元，日盈亏平衡销量 <strong>30 份</strong>。7
+天收入 <strong>5,250 元</strong>、可变成本 <strong>2,730
+元</strong>、贡献总额 <strong>2,520 元</strong>、固定费用 <strong>2,520
+元</strong>，两者相抵后为 <strong>0
+元</strong>。这是按样本列出的成本计算的模拟结果，不是完整会计净利润或真实经营表现。</p>
+<p>本次为 README
+与仓库元数据核验，<strong>没有运行任何模型、真实交易、代理交接或故障恢复</strong>；下列是待验证初筛，不是完整的
+20
+项实测排行。通用框架和本地模型服务只承接部分环节。代码、业务许可、收费、部署环境、实际模型调用位置与外发数据，使用前分别核查。</p>
+<p>候选取自仓库搜索与已知项目的 README 复核。实际查询包括英文
+<code>restaurant point of sale</code>、<code>topic:ai-agent</code>，以及中文
+<code>餐饮 管理</code>、<code>本地 智能体 工作流</code>；后两项分别按
+Star 降序查看前 10。中文结果中 <a
+href="https://github.com/fushengqian/fuint">fuint</a> 和 <a
+href="https://github.com/fushengqian/fuintCatering">fuintCatering</a>
+提供本土餐饮收银候选，但尚未验证能否免费部署、是否适合摆摊或 AI
+协作，未纳入上方代理初筛。排除已归档且未提供持续维护证据的
+Flowise、AutoGen 和
+TaskWeaver，补入只覆盖局部阶段的框架。候选并非覆盖全部 GitHub 项目。</p>
+<p>评分：各项
+0–10，顺序为业务适配（40%）、本地与远程协同（30%）、追踪与恢复（20%）、维护与许可（10%）；总分是加权和。公开资料不足按保守值估计；评分是研究者初筛判断，不表示已逐项实测或授权可商用。维护及许可项综合最近提交与
+README、许可证可辨识程度，许可相容性需要逐项目复核。分值采用研究者主观估计：0
+表示无可见关联或能力，10
+表示资料显示较完整且较适合；中间分仅用于初筛，并非客观测量，也不能由本文证据独立精确复算。加权总分保留一位小数后同分按抓取时
+Star 排序。README Blob SHA 用于固定所见文档版本，commit SHA
+用于检出；两者不相同。</p>
+<table>
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+<col style="width: 23%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">排名</th>
+<th>项目</th>
+<th>业务 / 协同 / 恢复 / 维护</th>
+<th style="text-align: right;">初筛总分</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><a href="https://github.com/n8n-io/n8n">n8n-io/n8n</a></td>
+<td>7 / 8 / 8 / 7</td>
+<td style="text-align: right;">7.5</td>
+<td>README 可见；未试跑</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><a
+href="https://github.com/langgenius/dify">langgenius/dify</a></td>
+<td>7 / 8 / 7 / 7</td>
+<td style="text-align: right;">7.3</td>
+<td>README 可见；未试跑</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><a href="https://github.com/agno-agi/agno">agno-agi/agno</a></td>
+<td>6 / 7 / 9 / 8</td>
+<td style="text-align: right;">7.1</td>
+<td>README 可见；未试跑</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><a
+href="https://github.com/langflow-ai/langflow">langflow-ai/langflow</a></td>
+<td>6 / 8 / 6 / 8</td>
+<td style="text-align: right;">6.8</td>
+<td>README 可见；未试跑</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><a
+href="https://github.com/langchain-ai/langgraph">langchain-ai/langgraph</a></td>
+<td>5 / 7 / 9 / 8</td>
+<td style="text-align: right;">6.7</td>
+<td>README 可见；未试跑</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><a
+href="https://github.com/activepieces/activepieces">activepieces/activepieces</a></td>
+<td>7 / 7 / 6 / 6</td>
+<td style="text-align: right;">6.7</td>
+<td>README 可见；未试跑</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td><a
+href="https://github.com/Mintplex-Labs/anything-llm">Mintplex-Labs/anything-llm</a></td>
+<td>6 / 8 / 5 / 8</td>
+<td style="text-align: right;">6.6</td>
+<td>README 可见；未试跑</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td><a
+href="https://github.com/LibreChat-AI/LibreChat">LibreChat-AI/LibreChat</a></td>
+<td>5 / 8 / 7 / 8</td>
+<td style="text-align: right;">6.6</td>
+<td>README 可见；未试跑</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td><a
+href="https://github.com/crewAIInc/crewAI">crewAIInc/crewAI</a></td>
+<td>5 / 7 / 7 / 8</td>
+<td style="text-align: right;">6.3</td>
+<td>README 可见；未试跑</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td><a
+href="https://github.com/iOfficeAI/AionUi">iOfficeAI/AionUi</a></td>
+<td>5 / 8 / 5 / 8</td>
+<td style="text-align: right;">6.2</td>
+<td>README 可见；未试跑</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td><a
+href="https://github.com/node-red/node-red">node-red/node-red</a></td>
+<td>6 / 5 / 6 / 8</td>
+<td style="text-align: right;">5.9</td>
+<td>README 可见；未试跑</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td><a
+href="https://github.com/run-llama/llama_index">run-llama/llama_index</a></td>
+<td>5 / 6 / 6 / 8</td>
+<td style="text-align: right;">5.8</td>
+<td>README 可见；未试跑</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td><a
+href="https://github.com/OpenBMB/ChatDev">OpenBMB/ChatDev</a></td>
+<td>5 / 6 / 6 / 8</td>
+<td style="text-align: right;">5.8</td>
+<td>README 可见；未试跑</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td><a
+href="https://github.com/deepset-ai/haystack">deepset-ai/haystack</a></td>
+<td>5 / 6 / 6 / 8</td>
+<td style="text-align: right;">5.8</td>
+<td>README 可见；未试跑</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td><a
+href="https://github.com/lobehub/lobehub">lobehub/lobehub</a></td>
+<td>5 / 7 / 5 / 6</td>
+<td style="text-align: right;">5.7</td>
+<td>README 可见；未试跑</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td><a
+href="https://github.com/open-webui/open-webui">open-webui/open-webui</a></td>
+<td>4 / 8 / 5 / 6</td>
+<td style="text-align: right;">5.6</td>
+<td>README 可见；未试跑</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td><a href="https://github.com/camel-ai/camel">camel-ai/camel</a></td>
+<td>4 / 6 / 6 / 8</td>
+<td style="text-align: right;">5.4</td>
+<td>README 可见；未试跑</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td><a
+href="https://github.com/microsoft/semantic-kernel">microsoft/semantic-kernel</a></td>
+<td>4 / 6 / 5 / 8</td>
+<td style="text-align: right;">5.2</td>
+<td>README 可见；未试跑</td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td><a
+href="https://github.com/OpenHands/OpenHands">OpenHands/OpenHands</a></td>
+<td>3 / 7 / 5 / 8</td>
+<td style="text-align: right;">5.1</td>
+<td>README 可见；未试跑</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td><a href="https://github.com/ollama/ollama">ollama/ollama</a></td>
+<td>3 / 8 / 3 / 8</td>
+<td style="text-align: right;">5.0</td>
+<td>README 可见；未试跑</td>
+</tr>
+</tbody>
+</table>
+<h2 id="逐项机制示意与复现入口">逐项机制示意与复现入口</h2>
+<p>下列图均为根据 README
+用中文重绘的<strong>机制示意</strong>，不是官方界面截图。演示任务和失败分支尚未执行；检出命令只取得指定代码，并不等于安装完成或通过测试。随后打开该项目
+README
+按当前环境安装，输入统一样本，逐项人工核验算术、模型位置与异常恢复。所有仓库均未接入真实订单。20
+个固定提交均通过 GitHub API 读取到 README 且 Blob SHA 与记录一致；20
+个远端中 19 个在当前环境 <code>git ls-remote</code> 成功，Ollama
+因环境中的镜像重写返回 403，故其检出命令目前未能在本环境验证。</p>
+<h3 id="n8n-ion8n">1. <a
+href="https://github.com/n8n-io/n8n">n8n-io/n8n</a></h3>
+<p><strong>机制示意：</strong>
+<code>脱敏销售 CSV → 表单与 CSV 进入工作流，人工复核日报 → 人工核对 → 复盘／备货草稿</code></p>
+<p>依据：<a
+href="https://github.com/n8n-io/n8n/blob/62f9362faa80d5e1bc160641f6c78eebc75050ef/README.md">固定版本
+README</a>（README 文件 Blob SHA
+<code>2d2053d58750e70ca43f946ab75a6ec5d532f87c</code>）；仓库默认分支提交
+<code>62f9362faa80d5e1bc160641f6c78eebc75050ef</code>；许可识别
+<code>NOASSERTION</code>。本地部署和多供应商由 README
+可见；跨模型交接、重试幂等未核验。证据等级：源码或文档可见；实际效果、运行时间与人工修改量未验证。</p>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/n8n-io/n8n.git</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> n8n</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout 62f9362faa80d5e1bc160641f6c78eebc75050ef</span></code></pre></div>
+<p>试跑输入与通过条件：按 README 安装后输入统一样题，执行“表单与 CSV
+进入工作流，人工复核日报”，核对合计、缺失字段与人工批准；本地／远程模型和超时后恢复是否支持以实际测试为准。</p>
+<h3 id="langgeniusdify">2. <a
+href="https://github.com/langgenius/dify">langgenius/dify</a></h3>
+<p><strong>机制示意：</strong>
+<code>脱敏销售 CSV → 将售卖记录送入可视化 AI 工作流并生成建议 → 人工核对 → 复盘／备货草稿</code></p>
+<p>依据：<a
+href="https://github.com/langgenius/dify/blob/1e17da8bd1b4d160431a9d9cee933c7acf0b91d5/README.md">固定版本
+README</a>（README 文件 Blob SHA
+<code>1f2414728c9837eb0248680e1d1443c7b94a304d</code>）；仓库默认分支提交
+<code>1e17da8bd1b4d160431a9d9cee933c7acf0b91d5</code>；许可识别
+<code>NOASSERTION</code>。README
+可见自托管；本地远程混用和故障恢复需验证。证据等级：源码或文档可见；实际效果、运行时间与人工修改量未验证。</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/langgenius/dify.git</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> dify</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout 1e17da8bd1b4d160431a9d9cee933c7acf0b91d5</span></code></pre></div>
+<p>试跑输入与通过条件：按 README
+安装后输入统一样题，执行“将售卖记录送入可视化 AI
+工作流并生成建议”，核对合计、缺失字段与人工批准；本地／远程模型和超时后恢复是否支持以实际测试为准。</p>
+<h3 id="agno-agiagno">3. <a
+href="https://github.com/agno-agi/agno">agno-agi/agno</a></h3>
+<p><strong>机制示意：</strong>
+<code>脱敏销售 CSV → 按角色组织代理，保留暂停和恢复状态 → 人工核对 → 复盘／备货草稿</code></p>
+<p>依据：<a
+href="https://github.com/agno-agi/agno/blob/e699dd45f12f5f54b4570b9571e353c45611db53/README.md">固定版本
+README</a>（README 文件 Blob SHA
+<code>5d0d4b7a149df35a1cbbe6c3cb6db51022f04405</code>）；仓库默认分支提交
+<code>e699dd45f12f5f54b4570b9571e353c45611db53</code>；许可识别
+<code>Apache-2.0</code>。README
+声称团队、工作流、恢复及审批；本案例未运行。证据等级：源码或文档可见；实际效果、运行时间与人工修改量未验证。</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/agno-agi/agno.git</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> agno</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout e699dd45f12f5f54b4570b9571e353c45611db53</span></code></pre></div>
+<p>试跑输入与通过条件：按 README
+安装后输入统一样题，执行“按角色组织代理，保留暂停和恢复状态”，核对合计、缺失字段与人工批准；本地／远程模型和超时后恢复是否支持以实际测试为准。</p>
+<h3 id="langflow-ailangflow">4. <a
+href="https://github.com/langflow-ai/langflow">langflow-ai/langflow</a></h3>
+<p><strong>机制示意：</strong>
+<code>脱敏销售 CSV → 图形工作流组合采购分析与多代理 → 人工核对 → 复盘／备货草稿</code></p>
+<p>依据：<a
+href="https://github.com/langflow-ai/langflow/blob/cd11f71272941a78ba40f7139026988d90a47eaf/README.md">固定版本
+README</a>（README 文件 Blob SHA
+<code>0ccd11106f26fd7ba76807e9fe870c4a8f700088</code>）；仓库默认分支提交
+<code>cd11f71272941a78ba40f7139026988d90a47eaf</code>；许可识别
+<code>MIT</code>。README
+声称多代理与本地安装；错误恢复待验证。证据等级：源码或文档可见；实际效果、运行时间与人工修改量未验证。</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/langflow-ai/langflow.git</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> langflow</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout cd11f71272941a78ba40f7139026988d90a47eaf</span></code></pre></div>
+<p>试跑输入与通过条件：按 README
+安装后输入统一样题，执行“图形工作流组合采购分析与多代理”，核对合计、缺失字段与人工批准；本地／远程模型和超时后恢复是否支持以实际测试为准。</p>
+<h3 id="langchain-ailanggraph">5. <a
+href="https://github.com/langchain-ai/langgraph">langchain-ai/langgraph</a></h3>
+<p><strong>机制示意：</strong>
+<code>脱敏销售 CSV → 给每个处理阶段持久状态、失败恢复 → 人工核对 → 复盘／备货草稿</code></p>
+<p>依据：<a
+href="https://github.com/langchain-ai/langgraph/blob/288f4046d72b2af31b1c5a9b3b8f5ce6a97ed0db/README.md">固定版本
+README</a>（README 文件 Blob SHA
+<code>97c31e9cb4d8fe56be8d768ce3eb5e22400e897e</code>）；仓库默认分支提交
+<code>288f4046d72b2af31b1c5a9b3b8f5ce6a97ed0db</code>；许可识别
+<code>MIT</code>。README
+介绍有状态流程；需要开发，非开箱餐饮产品。证据等级：源码或文档可见；实际效果、运行时间与人工修改量未验证。</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/langchain-ai/langgraph.git</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> langgraph</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout 288f4046d72b2af31b1c5a9b3b8f5ce6a97ed0db</span></code></pre></div>
+<p>试跑输入与通过条件：按 README
+安装后输入统一样题，执行“给每个处理阶段持久状态、失败恢复”，核对合计、缺失字段与人工批准；本地／远程模型和超时后恢复是否支持以实际测试为准。</p>
+<h3 id="activepiecesactivepieces">6. <a
+href="https://github.com/activepieces/activepieces">activepieces/activepieces</a></h3>
+<p><strong>机制示意：</strong>
+<code>脱敏销售 CSV → 表单触发数据整理并在关键处等人工批准 → 人工核对 → 复盘／备货草稿</code></p>
+<p>依据：<a
+href="https://github.com/activepieces/activepieces/blob/33e195969a6b7176762880d9706a4a51d302a4d0/README.md">固定版本
+README</a>（README 文件 Blob SHA
+<code>a0b8adff34d2909d02480a2ed61a13b4e87a2ce4</code>）；仓库默认分支提交
+<code>33e195969a6b7176762880d9706a4a51d302a4d0</code>；许可识别
+<code>NOASSERTION</code>。README
+声称支持人工批准与自托管；模型路由待核验。证据等级：源码或文档可见；实际效果、运行时间与人工修改量未验证。</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/activepieces/activepieces.git</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> activepieces</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout 33e195969a6b7176762880d9706a4a51d302a4d0</span></code></pre></div>
+<p>试跑输入与通过条件：按 README
+安装后输入统一样题，执行“表单触发数据整理并在关键处等人工批准”，核对合计、缺失字段与人工批准；本地／远程模型和超时后恢复是否支持以实际测试为准。</p>
+<h3 id="mintplex-labsanything-llm">7. <a
+href="https://github.com/Mintplex-Labs/anything-llm">Mintplex-Labs/anything-llm</a></h3>
+<p><strong>机制示意：</strong>
+<code>脱敏销售 CSV → 本地资料与模型生成复盘并按规则选择模型 → 人工核对 → 复盘／备货草稿</code></p>
+<p>依据：<a
+href="https://github.com/Mintplex-Labs/anything-llm/blob/53ac2230e3c7d90cc66c7cb31a61bab70862bda9/README.md">固定版本
+README</a>（README 文件 Blob SHA
+<code>f157522ae41a6ecfc99a4fd7ed466c7bfebc04f5</code>）；仓库默认分支提交
+<code>53ac2230e3c7d90cc66c7cb31a61bab70862bda9</code>；许可识别
+<code>MIT</code>。README
+声称本地模型和动态模型路由；实际交接与恢复待验证。证据等级：源码或文档可见；实际效果、运行时间与人工修改量未验证。</p>
+<div class="sourceCode" id="cb7"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/Mintplex-Labs/anything-llm.git</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> anything-llm</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout 53ac2230e3c7d90cc66c7cb31a61bab70862bda9</span></code></pre></div>
+<p>试跑输入与通过条件：按 README
+安装后输入统一样题，执行“本地资料与模型生成复盘并按规则选择模型”，核对合计、缺失字段与人工批准；本地／远程模型和超时后恢复是否支持以实际测试为准。</p>
+<h3 id="librechat-ailibrechat">8. <a
+href="https://github.com/LibreChat-AI/LibreChat">LibreChat-AI/LibreChat</a></h3>
+<p><strong>机制示意：</strong>
+<code>脱敏销售 CSV → 统一对话入口协调分析代理并复核输出 → 人工核对 → 复盘／备货草稿</code></p>
+<p>依据：<a
+href="https://github.com/LibreChat-AI/LibreChat/blob/bb784041205eae78eeb96060e8bd9ef45b3cb63a/README.md">固定版本
+README</a>（README 文件 Blob SHA
+<code>a3a13963d8044a77ce81c4a55aa57420b691aff9</code>）；仓库默认分支提交
+<code>bb784041205eae78eeb96060e8bd9ef45b3cb63a</code>；许可识别
+<code>MIT</code>。README
+声称可保存恢复响应和子代理；具体配置待核验。证据等级：源码或文档可见；实际效果、运行时间与人工修改量未验证。</p>
+<div class="sourceCode" id="cb8"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/LibreChat-AI/LibreChat.git</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> LibreChat</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout bb784041205eae78eeb96060e8bd9ef45b3cb63a</span></code></pre></div>
+<p>试跑输入与通过条件：按 README
+安装后输入统一样题，执行“统一对话入口协调分析代理并复核输出”，核对合计、缺失字段与人工批准；本地／远程模型和超时后恢复是否支持以实际测试为准。</p>
+<h3 id="crewaiinccrewai">9. <a
+href="https://github.com/crewAIInc/crewAI">crewAIInc/crewAI</a></h3>
+<p><strong>机制示意：</strong>
+<code>脱敏销售 CSV → 安排数据分析、反证和复核角色交接 → 人工核对 → 复盘／备货草稿</code></p>
+<p>依据：<a
+href="https://github.com/crewAIInc/crewAI/blob/a3bed5bab0c9905644b5e0bd63b1ab06cf0bb150/README.md">固定版本
+README</a>（README 文件 Blob SHA
+<code>7c049f36e74f8af344ff4c06b6450bc10c7934b2</code>）；仓库默认分支提交
+<code>a3bed5bab0c9905644b5e0bd63b1ab06cf0bb150</code>；许可识别
+<code>MIT</code>。README 描述 Crews 和
+Flows；需要自行构建并验证数据保存。证据等级：源码或文档可见；实际效果、运行时间与人工修改量未验证。</p>
+<div class="sourceCode" id="cb9"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/crewAIInc/crewAI.git</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> crewAI</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout a3bed5bab0c9905644b5e0bd63b1ab06cf0bb150</span></code></pre></div>
+<p>试跑输入与通过条件：按 README
+安装后输入统一样题，执行“安排数据分析、反证和复核角色交接”，核对合计、缺失字段与人工批准；本地／远程模型和超时后恢复是否支持以实际测试为准。</p>
+<h3 id="iofficeaiaionui">10. <a
+href="https://github.com/iOfficeAI/AionUi">iOfficeAI/AionUi</a></h3>
+<p><strong>机制示意：</strong>
+<code>脱敏销售 CSV → 桌面统一入口连接多个代理处理经营任务 → 人工核对 → 复盘／备货草稿</code></p>
+<p>依据：<a
+href="https://github.com/iOfficeAI/AionUi/blob/e108b6b56b1a6eb99a00904878d0582f657b2908/readme.md">固定版本
+README</a>（README 文件 Blob SHA
+<code>1e31587438425666af2ef7b7d11ef12ebd8455bd</code>）；仓库默认分支提交
+<code>e108b6b56b1a6eb99a00904878d0582f657b2908</code>；许可识别
+<code>Apache-2.0</code>。README
+声称多代理和多模型；本地推理、代理交接及恢复需验证。证据等级：源码或文档可见；实际效果、运行时间与人工修改量未验证。</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/iOfficeAI/AionUi.git</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> AionUi</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout e108b6b56b1a6eb99a00904878d0582f657b2908</span></code></pre></div>
+<p>试跑输入与通过条件：按 README
+安装后输入统一样题，执行“桌面统一入口连接多个代理处理经营任务”，核对合计、缺失字段与人工批准；本地／远程模型和超时后恢复是否支持以实际测试为准。</p>
+<h3 id="node-rednode-red">11. <a
+href="https://github.com/node-red/node-red">node-red/node-red</a></h3>
+<p><strong>机制示意：</strong>
+<code>脱敏销售 CSV → 采集 CSV 并连接已有人工处理与告警 → 人工核对 → 复盘／备货草稿</code></p>
+<p>依据：<a
+href="https://github.com/node-red/node-red/blob/192187747d34042c9405b30bf093bca0c03706f1/README.md">固定版本
+README</a>（README 文件 Blob SHA
+<code>1293e94d8503d6734c251cc2962524ffb4b291fd</code>）；仓库默认分支提交
+<code>192187747d34042c9405b30bf093bca0c03706f1</code>；许可识别
+<code>Apache-2.0</code>。通用事件编排，连接模型需要自行配置；不保证智能体协作。证据等级：源码或文档可见；实际效果、运行时间与人工修改量未验证。</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/node-red/node-red.git</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> node-red</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout 192187747d34042c9405b30bf093bca0c03706f1</span></code></pre></div>
+<p>试跑输入与通过条件：按 README 安装后输入统一样题，执行“采集 CSV
+并连接已有人工处理与告警”，核对合计、缺失字段与人工批准；本地／远程模型和超时后恢复是否支持以实际测试为准。</p>
+<h3 id="run-llamallama_index">12. <a
+href="https://github.com/run-llama/llama_index">run-llama/llama_index</a></h3>
+<p><strong>机制示意：</strong>
+<code>脱敏销售 CSV → 把进货票据整理成可检索资料 → 人工核对 → 复盘／备货草稿</code></p>
+<p>依据：<a
+href="https://github.com/run-llama/llama_index/blob/abf5e30743f8c2c46fce69c9a935091e10423fb9/README.md">固定版本
+README</a>（README 文件 Blob SHA
+<code>572527a8f5293bcf001366da01e51549280ff2e0</code>）；仓库默认分支提交
+<code>abf5e30743f8c2c46fce69c9a935091e10423fb9</code>；许可识别
+<code>MIT</code>。文档处理框架，模型位置、交接与恢复由实现决定。证据等级：源码或文档可见；实际效果、运行时间与人工修改量未验证。</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/run-llama/llama_index.git</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> llama_index</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout abf5e30743f8c2c46fce69c9a935091e10423fb9</span></code></pre></div>
+<p>试跑输入与通过条件：按 README
+安装后输入统一样题，执行“把进货票据整理成可检索资料”，核对合计、缺失字段与人工批准；本地／远程模型和超时后恢复是否支持以实际测试为准。</p>
+<h3 id="openbmbchatdev">13. <a
+href="https://github.com/OpenBMB/ChatDev">OpenBMB/ChatDev</a></h3>
+<p><strong>机制示意：</strong>
+<code>脱敏销售 CSV → 以可视化多代理流程组织各步骤 → 人工核对 → 复盘／备货草稿</code></p>
+<p>依据：<a
+href="https://github.com/OpenBMB/ChatDev/blob/464a681ba7bda869db97a50c5fa707c9a0fb57a0/README.md">固定版本
+README</a>（README 文件 Blob SHA
+<code>f10600b131738b13df6fd6d1fdbd6c6df3644d1f</code>）；仓库默认分支提交
+<code>464a681ba7bda869db97a50c5fa707c9a0fb57a0</code>；许可识别
+<code>Apache-2.0</code>。README
+介绍多代理平台；超时恢复和数据位置待核验。证据等级：源码或文档可见；实际效果、运行时间与人工修改量未验证。</p>
+<div class="sourceCode" id="cb13"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/OpenBMB/ChatDev.git</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ChatDev</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout 464a681ba7bda869db97a50c5fa707c9a0fb57a0</span></code></pre></div>
+<p>试跑输入与通过条件：按 README
+安装后输入统一样题，执行“以可视化多代理流程组织各步骤”，核对合计、缺失字段与人工批准；本地／远程模型和超时后恢复是否支持以实际测试为准。</p>
+<h3 id="deepset-aihaystack">14. <a
+href="https://github.com/deepset-ai/haystack">deepset-ai/haystack</a></h3>
+<p><strong>机制示意：</strong>
+<code>脱敏销售 CSV → 处理资料检索、过滤和输出结构化日报 → 人工核对 → 复盘／备货草稿</code></p>
+<p>依据：<a
+href="https://github.com/deepset-ai/haystack/blob/ec258fcb9d152cf5cc2fd0e3ce19c053dfd8ec72/README.md">固定版本
+README</a>（README 文件 Blob SHA
+<code>cca2f55ddc31e5ea498dbcc5c73c93cb3141dd81</code>）；仓库默认分支提交
+<code>ec258fcb9d152cf5cc2fd0e3ce19c053dfd8ec72</code>；许可识别
+<code>Apache-2.0</code>。README 描述 pipeline 和
+agent；非桌面现成餐饮工作台。证据等级：源码或文档可见；实际效果、运行时间与人工修改量未验证。</p>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/deepset-ai/haystack.git</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> haystack</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout ec258fcb9d152cf5cc2fd0e3ce19c053dfd8ec72</span></code></pre></div>
+<p>试跑输入与通过条件：按 README
+安装后输入统一样题，执行“处理资料检索、过滤和输出结构化日报”，核对合计、缺失字段与人工批准；本地／远程模型和超时后恢复是否支持以实际测试为准。</p>
+<h3 id="lobehublobehub">15. <a
+href="https://github.com/lobehub/lobehub">lobehub/lobehub</a></h3>
+<p><strong>机制示意：</strong>
+<code>脱敏销售 CSV → 从对话入口组织代理与资料 → 人工核对 → 复盘／备货草稿</code></p>
+<p>依据：<a
+href="https://github.com/lobehub/lobehub/blob/fa0fea793190b6d62bc6468342f55a050e6042f7/README.md">固定版本
+README</a>（README 文件 Blob SHA
+<code>a07b440485e6721235edf71d7e809a0f241d31f4</code>）；仓库默认分支提交
+<code>fa0fea793190b6d62bc6468342f55a050e6042f7</code>；许可识别
+<code>NOASSERTION</code>。README
+声称代理与自托管；许可证限制、具体恢复能力须核对。证据等级：源码或文档可见；实际效果、运行时间与人工修改量未验证。</p>
+<div class="sourceCode" id="cb15"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/lobehub/lobehub.git</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> lobehub</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout fa0fea793190b6d62bc6468342f55a050e6042f7</span></code></pre></div>
+<p>试跑输入与通过条件：按 README
+安装后输入统一样题，执行“从对话入口组织代理与资料”，核对合计、缺失字段与人工批准；本地／远程模型和超时后恢复是否支持以实际测试为准。</p>
+<h3 id="open-webuiopen-webui">16. <a
+href="https://github.com/open-webui/open-webui">open-webui/open-webui</a></h3>
+<p><strong>机制示意：</strong>
+<code>脱敏销售 CSV → 统一访问 Ollama 与远程 API 进行对照 → 人工核对 → 复盘／备货草稿</code></p>
+<p>依据：<a
+href="https://github.com/open-webui/open-webui/blob/f8e9e6cef585b4bb83029d717ac4bef47ddb2a28/README.md">固定版本
+README</a>（README 文件 Blob SHA
+<code>f2262f90c1de38190e3399919f162d53527a576a</code>）；仓库默认分支提交
+<code>f8e9e6cef585b4bb83029d717ac4bef47ddb2a28</code>；许可识别
+<code>NOASSERTION</code>。README
+确认本地前端与提供商；多代理交接和持久化恢复待验证。证据等级：源码或文档可见；实际效果、运行时间与人工修改量未验证。</p>
+<div class="sourceCode" id="cb16"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/open-webui/open-webui.git</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> open-webui</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout f8e9e6cef585b4bb83029d717ac4bef47ddb2a28</span></code></pre></div>
+<p>试跑输入与通过条件：按 README 安装后输入统一样题，执行“统一访问
+Ollama 与远程 API
+进行对照”，核对合计、缺失字段与人工批准；本地／远程模型和超时后恢复是否支持以实际测试为准。</p>
+<h3 id="camel-aicamel">17. <a
+href="https://github.com/camel-ai/camel">camel-ai/camel</a></h3>
+<p><strong>机制示意：</strong>
+<code>脱敏销售 CSV → 建立多个角色互相审阅的试验 → 人工核对 → 复盘／备货草稿</code></p>
+<p>依据：<a
+href="https://github.com/camel-ai/camel/blob/39675915b77b6004aebc7272eac05b86ac37c65a/README.md">固定版本
+README</a>（README 文件 Blob SHA
+<code>92076babf5e2e66552069caea60ce56363823d1d</code>）；仓库默认分支提交
+<code>39675915b77b6004aebc7272eac05b86ac37c65a</code>；许可识别
+<code>Apache-2.0</code>。多代理开发框架；本地部署和失败恢复需另行验证。证据等级：源码或文档可见；实际效果、运行时间与人工修改量未验证。</p>
+<div class="sourceCode" id="cb17"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/camel-ai/camel.git</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> camel</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout 39675915b77b6004aebc7272eac05b86ac37c65a</span></code></pre></div>
+<p>试跑输入与通过条件：按 README
+安装后输入统一样题，执行“建立多个角色互相审阅的试验”，核对合计、缺失字段与人工批准；本地／远程模型和超时后恢复是否支持以实际测试为准。</p>
+<h3 id="microsoftsemantic-kernel">18. <a
+href="https://github.com/microsoft/semantic-kernel">microsoft/semantic-kernel</a></h3>
+<p><strong>机制示意：</strong>
+<code>脱敏销售 CSV → 以插件组合代理和经营数据处理 → 人工核对 → 复盘／备货草稿</code></p>
+<p>依据：<a
+href="https://github.com/microsoft/semantic-kernel/blob/6a592c298bfb1d6ea46e9ad485bc53ac874c83b8/README.md">固定版本
+README</a>（README 文件 Blob SHA
+<code>03d3bd61c758c5d3fbdc83dd36bc317bb7c63d9f</code>）；仓库默认分支提交
+<code>6a592c298bfb1d6ea46e9ad485bc53ac874c83b8</code>；许可识别
+<code>MIT</code>。多代理编排
+SDK；非成品工作台，运行与恢复待实现。证据等级：源码或文档可见；实际效果、运行时间与人工修改量未验证。</p>
+<div class="sourceCode" id="cb18"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/microsoft/semantic-kernel.git</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> semantic-kernel</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout 6a592c298bfb1d6ea46e9ad485bc53ac874c83b8</span></code></pre></div>
+<p>试跑输入与通过条件：按 README
+安装后输入统一样题，执行“以插件组合代理和经营数据处理”，核对合计、缺失字段与人工批准；本地／远程模型和超时后恢复是否支持以实际测试为准。</p>
+<h3 id="openhandsopenhands">19. <a
+href="https://github.com/OpenHands/OpenHands">OpenHands/OpenHands</a></h3>
+<p><strong>机制示意：</strong>
+<code>脱敏销售 CSV → 使用编程代理生成或修复工作台代码 → 人工核对 → 复盘／备货草稿</code></p>
+<p>依据：<a
+href="https://github.com/OpenHands/OpenHands/blob/720355c9b4bab9f5b9ffad5f133d886819f193c8/README.md">固定版本
+README</a>（README 文件 Blob SHA
+<code>bae2ad91476706138bb927f3207d627cda42864c</code>）；仓库默认分支提交
+<code>720355c9b4bab9f5b9ffad5f133d886819f193c8</code>；许可识别
+<code>MIT</code>。README
+定位开发者控制中心；不是现成经营工作台。证据等级：源码或文档可见；实际效果、运行时间与人工修改量未验证。</p>
+<div class="sourceCode" id="cb19"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/OpenHands/OpenHands.git</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> OpenHands</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout 720355c9b4bab9f5b9ffad5f133d886819f193c8</span></code></pre></div>
+<p>试跑输入与通过条件：按 README
+安装后输入统一样题，执行“使用编程代理生成或修复工作台代码”，核对合计、缺失字段与人工批准；本地／远程模型和超时后恢复是否支持以实际测试为准。</p>
+<h3 id="ollamaollama">20. <a
+href="https://github.com/ollama/ollama">ollama/ollama</a></h3>
+<p><strong>机制示意：</strong>
+<code>脱敏销售 CSV → 运行本地模型作为基线和本地推理服务 → 人工核对 → 复盘／备货草稿</code></p>
+<p>依据：<a
+href="https://github.com/ollama/ollama/blob/0befa6ed6d8915a24ea23879090bb3cceb0ae1e8/README.md">固定版本
+README</a>（README 文件 Blob SHA
+<code>2a7dd787dc04fad1536797c7a64f9c3d85fa0782</code>）；仓库默认分支提交
+<code>0befa6ed6d8915a24ea23879090bb3cceb0ae1e8</code>；许可识别
+<code>MIT</code>。README
+可见本地模型；不是多代理工作台，不提供完整流程。证据等级：源码或文档可见；实际效果、运行时间与人工修改量未验证。</p>
+<div class="sourceCode" id="cb20"><pre
+class="sourceCode bash"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/ollama/ollama.git</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ollama</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> checkout 0befa6ed6d8915a24ea23879090bb3cceb0ae1e8</span></code></pre></div>
+<p>试跑输入与通过条件：按 README
+安装后输入统一样题，执行“运行本地模型作为基线和本地推理服务”，核对合计、缺失字段与人工批准；本地／远程模型和超时后恢复是否支持以实际测试为准。</p>
+<h2 id="同一样本的本地试跑记录">同一样本的本地试跑记录</h2>
+<ul>
+<li><strong>单模型基线：部分通过。</strong> 本机 Ollama
+<code>qwen3:4b</code> 读取上方 CSV，实际耗时 109.11 秒；总销量 210、收入
+5,250、可变成本 2,730、单位贡献 12、固定费用 2,520、结余 0 与日盈亏平衡
+30 份，均与人工复算一致。输出额外包含思考文本，没有严格满足“仅
+JSON”格式要求；人工只核对，未修改输出。时间包含本机共享服务排队，不是模型速度的可靠基准。<a
+href="./trial-baseline.json">结构化试跑记录</a>。</li>
+<li><strong>Agno 3.3.3：实测受限。</strong> 在独立 Python 虚拟环境中运行
+Agno 两角色脚本，模型均设为本地 <code>qwen3:4b</code>，由 Python
+将分析员文本传给复核员。90 秒内第一段输出在 token
+上限处截断，复核员未返回；按上限停止了本次客户端。<strong>不能认定完整交接通过</strong>，也没有测试持久恢复。其他
+Ollama 会话未停止。</li>
+<li><strong>n8n 与 Dify：未试跑。</strong> 本轮计划使用 Docker，但本机
+Docker daemon 未运行。n8n 另有 Node/npm 运行方式，本机虽有
+Node，但本轮没有继续安装测试；不能说 n8n 本身不可运行。</li>
+<li><strong>远程模型调用、完整多代理交接、超时/退回后产物保留和重复执行保护均未验证。</strong>
+没有发生外部交易；未新增付费。</li>
+</ul>
+<h2 id="分支演示待实测">分支演示：待实测</h2>
+<p>正常：<code>样本 → 字段校验 → 模型生成草稿 → 人工复核 → 存档</code></p>
+<p>超时：<code>任务执行 → 超时 → 保存已成功产物 → 检查任务 ID → 人工决定重试</code>。是否支持检查点取决于项目与配置。</p>
+<p>人工退回：<code>输出复核 → 写入修改意见 → 保留旧版本 → 重新生成 → 再次审批</code>。是否支持版本保存取决于项目与配置。</p>
+<h2 id="餐饮-pos-github-原始前-20-榜">餐饮 POS GitHub 原始前 20 榜</h2>
+<p>GitHub API，检索词
+<code>restaurant point of sale</code>，仓库搜索、Stars 降序、前
+20，不限语言，抓取于 2026-12-13；<a
+href="https://github.com/search?q=restaurant+point+of+sale&amp;type=repositories&amp;s=stars&amp;o=desc">查看动态原榜</a>。这份原榜与上方业务适配度初筛不是同一个排名。Star
+只能反映受关注程度，不代表质量或中国经营合规。</p>
+<table>
+<colgroup>
+<col style="width: 28%" />
+<col style="width: 21%" />
+<col style="width: 28%" />
+<col style="width: 21%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">星标原榜</th>
+<th>仓库</th>
+<th style="text-align: right;">Stars</th>
+<th>简介与用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><a
+href="https://github.com/FreeOpenSourcePOS/FloCafe">FreeOpenSourcePOS/FloCafe</a></td>
+<td style="text-align: right;">233</td>
+<td>Free, open-source, offline-first Point of Sale (POS) for cafes,
+restaurants, and food businesses.</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><a
+href="https://github.com/BloomTech-Labs/CS10-restaurant-pos">BloomTech-Labs/CS10-restaurant-pos</a></td>
+<td style="text-align: right;">151</td>
+<td>Main Course is a restaurant Point of Sale System built with MongoDB,
+React, Node, and Express</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><a
+href="https://github.com/mtottrup/restaurant-pos-gas">mtottrup/restaurant-pos-gas</a></td>
+<td style="text-align: right;">101</td>
+<td>Basic Point of Sale that reads and writes to Google Sheets</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><a
+href="https://github.com/dipenparmar12/POS">dipenparmar12/POS</a></td>
+<td style="text-align: right;">88</td>
+<td>POS Restaurant Management System, PHP laravel Based Quick and Easy
+Restaurant POS Software for Dine-In Restaurants, Cafe, Bakery, ..Point
+of Sale System for Desktop, Tablet and Mobile (Web Browser)</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><a
+href="https://github.com/fat-tire/floreantpos">fat-tire/floreantpos</a></td>
+<td style="text-align: right;">64</td>
+<td>A free open-source point-of-sale application for restaurants (and
+potentially more) UPDATED FROM SVN SOURCE -&gt; 7-3-22 (the rest is up
+to you…)</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><a
+href="https://github.com/anggaprytn/Restaurant_Client">anggaprytn/Restaurant_Client</a></td>
+<td style="text-align: right;">53</td>
+<td>Frontend for Mobile Apps Restaurant Point of Sale - React
+Native</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td><a
+href="https://github.com/BethMassi/MyRestaurant">BethMassi/MyRestaurant</a></td>
+<td style="text-align: right;">51</td>
+<td>.NET MAUI demo app for a restaurant with customer facing website
+(Blazor) and business apps for point of sale (mobile) and inventory
+(desktop)</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td><a
+href="https://github.com/Valetnina/POS-PointOfSalesTeamProject">Valetnina/POS-PointOfSalesTeamProject</a></td>
+<td style="text-align: right;">46</td>
+<td>POS Point Of Sales - FastFood Restaurant</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td><a
+href="https://github.com/MasizoleSukwana/Restaurant-Menu-POS">MasizoleSukwana/Restaurant-Menu-POS</a></td>
+<td style="text-align: right;">39</td>
+<td>This repository is for a proposed Point of Sale system that might be
+beneficial in the hospitality space, particularly in restaurants.</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td><a
+href="https://github.com/surgeharb/smart-pos">surgeharb/smart-pos</a></td>
+<td style="text-align: right;">30</td>
+<td>Point of Sale (POS) System for Restaurants and Shops, including
+accounting, advanced analytics, orders, items, inventory management,
+delivery, online digital menu and catalog, reservations, etc..</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td><a
+href="https://github.com/kiranshahi/Restaurant-Point-of-Sale-POS-System">kiranshahi/Restaurant-Point-of-Sale-POS-System</a></td>
+<td style="text-align: right;">29</td>
+<td>(Any PR is welcome) Restaurant Point of Sale (POS) System is
+basically a management system for resturent, where a system user can
+add, update and delete item from menu and generate bills.</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td><a
+href="https://github.com/ravindu2012/retail-smart-erp">ravindu2012/retail-smart-erp</a></td>
+<td style="text-align: right;">29</td>
+<td>Multi-tenant SaaS Point of Sale system - Retail, Restaurant,
+Supermarket, Auto Service &amp; Dealership</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td><a
+href="https://github.com/AkashHirumal/MOS_Burgers">AkashHirumal/MOS_Burgers</a></td>
+<td style="text-align: right;">28</td>
+<td>MOS Burger POS System is a web-based Point of Sale application
+designed to streamline restaurant operations with efficiency
+functionality and user-friendly design.</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td><a
+href="https://github.com/sivadass/react-point-of-sale">sivadass/react-point-of-sale</a></td>
+<td style="text-align: right;">25</td>
+<td>:star2: React JS powered point of sale application for small
+businesses like Restaurants, Bakeries, Grocery Shops or Fashion
+Stores</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td><a
+href="https://github.com/k0litha/Restaurent-POS-System">k0litha/Restaurent-POS-System</a></td>
+<td style="text-align: right;">22</td>
+<td>A point of sale system for a restaurant, developed using C# and .NET
+Framework.</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td><a
+href="https://github.com/Richmond-Nunoo/restaurant-ui">Richmond-Nunoo/restaurant-ui</a></td>
+<td style="text-align: right;">22</td>
+<td>Crafted with Flutter, this is a restaurant point of sale UI
+optimized for the Windows platform only.</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td><a
+href="https://github.com/merizrizal/restotech-standard-version">merizrizal/restotech-standard-version</a></td>
+<td style="text-align: right;">22</td>
+<td>A standard version of Restotech, a restaurant management and Point
+of Sale (POS) system for small to medium-sized food businesses.</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td><a
+href="https://github.com/anchorglobaltech/Restaurant-Point-Of-Sale">anchorglobaltech/Restaurant-Point-Of-Sale</a></td>
+<td style="text-align: right;">21</td>
+<td>Restaurant point of sale (POS System) is a simple basic POS project
+developed using Windows Forms C# which has basic CRUD functionality and
+can be further extended to create full-phase POS desktop software.</td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td><a
+href="https://github.com/sellrika/sellrika">sellrika/sellrika</a></td>
+<td style="text-align: right;">16</td>
+<td>Point of sale and online store in one app, for shops, cafés and
+restaurants. Source-available, self-hostable.</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td><a
+href="https://github.com/kyunghoon5/venuetappos-desktop">kyunghoon5/venuetappos-desktop</a></td>
+<td style="text-align: right;">15</td>
+<td>Professional POS System for Karaoke, Restaurants &amp; Retail -
+Multi-tenant cloud-based point of sale with Stripe integration</td>
+</tr>
+</tbody>
+</table>
+<p>原榜适用性：POS 可借鉴点单、菜单、库存、销售记录；这些项目多数不是 AI
+工作流，不能据此推断其拥有本地／远程模型、多代理协作或恢复机制。仓库的收费、许可、中文和本地合规支持各不相同。</p>
+<h2 id="已知缺口">已知缺口</h2>
+<ul>
+<li>同一样本已做本地单模型基线，但前三名尚无完整运行记录及跨模型交接／故障恢复测试。Ollama
+仓库远端检测在本环境遇到镜像 403，须修正 Git 网络配置后重新验证。</li>
+<li>未获取每个项目的真实界面截图；文中的箭头只是机制示意。</li>
+<li>无法据此认定前 20
+是全网最适合项目；缺少语义检索和完整业务实践检验。</li>
+<li>检出命令只是取得源码；本地运行可能需要
+Node、Python、Docker、模型或外部 API。</li>
+</ul>
+</body>
+</html>

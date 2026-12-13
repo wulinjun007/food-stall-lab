@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>餐食、净菜与摆摊：从判断到小规模验证</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="research.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">餐食、净菜与摆摊：从判断到小规模验证</h1>
+</header>
+<p><a href="index.html">← 返回首页</a></p>
+<p>本指南帮助个人用有限时间判断：<strong>要解决谁的哪一餐问题，是否值得做，如何先小规模验证</strong>。全部价格、人数、销量、时间和目标均为虚构演示，不能作为需求、利润或食品安全已经成立的证据。城市、启动资金、可用时间、场地、烹饪能力和经营经验尚未确认，任何选择都应随实际条件调整。</p>
+<h2 id="先比较三条路再决定做什么">1. 先比较三条路，再决定做什么</h2>
+<p>“创意摆摊”是<strong>渠道和场景</strong>；餐食和需烹调净菜是<strong>产品形态</strong>。可以在合法摊点卖符合当地允许范围的餐食或净菜，但不能把三者当成互斥赛道。</p>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>方案</th>
+<th>要验证的关键假设</th>
+<th>运作难点与代价</th>
+<th>最小验证、继续或放弃</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>餐食：为午餐时间有限的人提供一份餐</td>
+<td>目标顾客愿意为口味、等待时间和价格组合真实付费</td>
+<td>合规加工与配送、出餐峰值、温控、口味稳定；高峰排队可能抵消客流优势</td>
+<td>先访谈并记录最近一次午餐；合规条件落实后，再小批量收集实际付费、到手时间和退款。若出餐能力小于实际需求或单份贡献持续为负，重做菜单/流程。</td>
+</tr>
+<tr>
+<td>需烹调净菜：售卖洗切配好的家庭烹饪食材包</td>
+<td>顾客愿意付费节省采购和处理时间，且愿意自己烹饪</td>
+<td>原料损耗、切配后的卫生与储运、包装及份量适配；顾客“觉得方便”不等于使用或复购</td>
+<td>先展示非食品样卡，问上次买菜、处理时长、家庭人数及最难处理的食材；确认加工/销售属性及冷链条件后才测试交付。若使用负担或安全控制无法解决，停止。</td>
+</tr>
+<tr>
+<td>合法摊点：在允许区域和时段销售获准食品</td>
+<td>在指定时段内，经过的人群中有足够多目标顾客愿意停下并购买</td>
+<td>现场时间、天气、摊位资格、供水、废弃物、同类竞争；创意装饰不能解决购买动机</td>
+<td>先获取管理方对经营地点、时段、品类和设施要求的答复，再在允许范围内观察分时客流与排队。没有许可或安全条件就不制作、试吃或销售。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>首轮选择规则：</strong>先淘汰所在地无法合法开展、无法保障食品安全、超出可承受损失的方案；剩余方案按“真实痛点强度
+× 可达客户 × 单份贡献 ×
+交付能力”比较。各项为判断维度，不可把主观评分当市场规模。可以先做上班族午餐访谈，再看需求是否指向餐食或食材包；不要同时启动三套生产。</p>
+<h2 id="天拿到第一手证据">2. 7 天拿到第一手证据</h2>
+<p>先写一张研究卡：目标人群、地理范围、待测假设、可能推翻它的事实、单次可承受损失、访谈人数及决定日期。下表为<strong>建议流程，不是统计代表性样本</strong>。目标可设
+12–15
+个不同受访者，覆盖目标时段、不同饮食习惯，记录来源及拒访数，不拿熟人意见代表市场。</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>天数</th>
+<th>行动</th>
+<th>必须留下的证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>明确一个人群和一种用餐情境；查属地管理方、允许场地和产品范围；列出替代方案如食堂、自己做饭。</td>
+<td>假设、联系渠道、未知问题清单；先不付租金。</td>
+</tr>
+<tr>
+<td>2–3</td>
+<td>访谈 12–15
+人，以最近一次真实经历为主；向不同时段和地点招募，避免只问朋友。</td>
+<td>脱敏记录：场景、原话、现有解决方案、耗时、花费、招募来源和拒访数。事先说明用途并征得记录同意。</td>
+</tr>
+<tr>
+<td>4</td>
+<td>现场观察候选合法区域的客流与排队，至少覆盖两个相同时段的不同日期；不识别个人、不阻碍通行。</td>
+<td>15
+分钟分段人数、天气、观察位置、竞争选项和不确定性；过路人数不等于订单。</td>
+</tr>
+<tr>
+<td>5</td>
+<td>查 2–3
+家供应商公开报价并询问配送、最低量和损耗；测量自己备餐流程或在纸上模拟步骤。</td>
+<td>可核实的报价日期、包装规格、单位换算、每步骤时间及尚待实测项目。</td>
+</tr>
+<tr>
+<td>6</td>
+<td>若法律及场地条件未明确，只测试文字菜单/非食品样卡和愿意接受的取餐时间，不收款、不交付食品；若条件已落实，按当地规则设计可退款的小批量预订。</td>
+<td>分开记录口头意愿、明确预订、实际付款、实际交付和退款；不以意愿冒充支付。</td>
+</tr>
+<tr>
+<td>7</td>
+<td>把事实与假设分开，按事先约定的损失上限和继续条件判断继续、调整或停止。</td>
+<td>复盘表：实际样本、反例、成本/耗时范围、未解决合规问题及下次只改变的一项变量。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>访谈问题</strong>：最近一次你在哪里解决午餐或准备晚餐？从想起到吃上花了多久、花了多少钱？最麻烦的一步是什么？上次你实际为省时间付了什么钱？如果没有这个新方案，你会怎么解决？哪些情况让你不会买？请对方讲真实行为，再展示选项询问价格、时间和顾虑，避免先问“你会买吗”。记录不想买的原因及与访谈对象关系。对不同价格的回答是探索线索，真正付费后才能判断行为。</p>
+<h2 id="用贡献产能和损耗一起算">3. 用贡献、产能和损耗一起算</h2>
+<p>先按一份的<strong>实际支付价格</strong>扣除随订单增加的食材、调味、包装、平台/支付、配送、按实测分摊的损耗和退款等，得到单份贡献。每天不随单量变动的场地、设备折旧、基础水电及人工，记为日固定成本。人工若按每份发生则放在变动成本；不要两边重复。税费、营销和退款按实际计入相应项。自己劳动也应计入机会成本，否则得到的是现金流而非可持续利润。</p>
+<p><strong>演示，非报价：</strong>售价 25 元，食材 9、包装 1、配送及支付
+2、损耗分摊 1 元；单份贡献 = 25−9−1−2−1 = <strong>12
+元</strong>。日固定成本假设 360 元，保本量 = 360÷12 = <strong>30
+份/日</strong>。卖 25 份为 −60 元，卖 40 份为 +120
+元；未另行列出的税费等如实际发生需补入。贡献不大于 0
+时，增加销量不能按上述公式实现保本。</p>
+<p><strong>产能约束演示：</strong>假设可生产窗口 120
+分钟，其中清洁、开收摊和备料占 40 分钟，每份关键工序需 4
+分钟、无法并行，则上限为 (120−40)÷4 = <strong>20 份</strong>，低于 30
+份保本量；即使有更多顾客也无法按当前流程覆盖成本。若多人、批量预处理或多设备并行，应分别测各工序和瓶颈，不能简单叠加理论上限。先核算是否能合法改流程、减固定成本或改变产品，不以“多接订单”解决物理瓶颈。</p>
+<p><strong>损耗与敏感性：</strong>称量并分别记采购、可用净重、售出、报损及原因，观察按重量的净料率和按份的报损；无法安全使用的食材直接剔除。举例：其他条件不变，损耗分摊从
+1 升到 3 元时贡献变 10 元，保本由 30 升至 36 份；若一天最多做 20
+份，依然不成立。不要靠延长食品存放时间来改善损耗。</p>
+<h2 id="法律与安全是开始条件">4. 法律与安全是开始条件</h2>
+<p>国家<a
+href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_6bff4ef87291497fa72949e1fc88efb5.html">食品安全法</a>第
+36
+条规定，食品摊贩具体管理办法由省级制定；经营地点和时段还需核查属地规定。国家<a
+href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/fgs/art/2023/art_91a91c26ae464a2f898952d5b84f62c6.html">食品经营许可和备案管理办法</a>区分食用农产品、仅售预包装食品和其他经营项目，也保留摊贩等地方规则。<strong>“净菜”不是一个可直接推导许可类别的答案</strong>：应带上配料、加工、包装、是否即食、销售和配送方式咨询所在地市场监管部门，向场地管理方核实摊位与设施，保留答复日期和来源。</p>
+<p>至少准备：供应商来源和进货凭证；加工清洁、生熟分区和器具管理；人员健康要求；冷藏与运输温度记录；批次、销售去向及客诉联系；异常处理与召回预案。参考国家<a
+href="https://www.samr.gov.cn/zw/zfxxgk/zc/xzgfxwj/art/2023/art_2f6fadd3be844359be6a0e7fece23bcf.html">餐饮服务食品安全操作规范</a>与<a
+href="https://www.samr.gov.cn/zw/zfxxgk/zc/xzgfxwj/art/2023/art_1e1a1bc18e8b4f408938bf18db22d395.html">食品安全管理要求</a>。外卖餐食需提供分量、规格或建议消费人数等信息，参见<a
+href="https://www.samr.gov.cn/zw/zfxxgk/fdzdgknr/bgt/art/2023/art_5f92392ecaa14e048bd9a673715c20ca.html">反食品浪费法</a>。</p>
+<p><strong>立即暂停交付的触发器：</strong>经营资格、场地或品类尚未确认；无法保证适用的温度与卫生条件；食材来源或批次无法追溯；发生交叉污染、腐败或温控异常；顾客报告可能食源性不适。先隔离相关批次、记录事实并按当地要求联系主管部门和相关人员，不凭外观、气味或
+AI 判断继续售卖。WHO 的<a
+href="https://www.who.int/docs/default-source/food-safety/five-keys-to-safer-food-poster/5keys-en.pdf">食品安全五要点</a>是通用科普，不是替代本地规定或自行设定保质期的依据。</p>
+<h2 id="ai-辅助工作流每一步都能被检查">5. AI
+辅助工作流：每一步都能被检查</h2>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>环节与角色</th>
+<th>输入 → AI 输出</th>
+<th>人工验证和退出条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>研究助理</td>
+<td>脱敏访谈原始记录 → 按主题归类、标出支持和反对原话</td>
+<td>回到原文核对，记录未覆盖人群；不把“喜欢”变成“愿付费”。</td>
+</tr>
+<tr>
+<td>成本分析员</td>
+<td>供应商报价、人工与损耗记录 → 单份贡献、保本量和敏感性表</td>
+<td>用表格公式逐项复算，核查单位与成本是否重复；缺失值显示未知。</td>
+</tr>
+<tr>
+<td>运营规划员</td>
+<td>可工作时间、各工序实测时间、合规限制 → 瓶颈、排班和备货建议</td>
+<td>用现场计时与合法流程验证，拒绝以压缩清洁或温控换速度。</td>
+</tr>
+<tr>
+<td>反方审查员</td>
+<td>方案、证据和假设 → 最可能失败的三条路径及反例</td>
+<td>人去实地验证反例；模型互评不是事实核验。</td>
+</tr>
+<tr>
+<td>记录员</td>
+<td>已审核结论 → 一页实验卡与下次行动</td>
+<td>人批准再执行；销售、收款、公开承诺和联系他人不得自动发生。</td>
+</tr>
+</tbody>
+</table>
+<p>本机单模型的真实基线、错误输出和复现方法见<a
+href="baseline.md">基线记录</a>。模型对示例算账曾答错，足以说明公式需要独立复算；它不证明任何多模型交接和恢复能力。未取得凭证或未实测的远程模型、智能体编排、失败恢复，不应写成已运行。访谈脱敏后再给工具，是否上传远程服务由你自行决定。</p>
+<h2 id="从第一性原理重新找替代方案">6. 从第一性原理重新找替代方案</h2>
+<p>先判断需求的最小单位：顾客要的可能是<strong>某个时间内吃到满意的饭</strong>，或<strong>减少晚饭准备负担</strong>，而不是购买一辆摊车。必要条件是可靠供给、安全、可接受的总价与时间；摊位装饰、复杂菜单、自建
+App、自动化代理都只是可能的手段。</p>
+<p>在购买设备之前比较：①
+访谈并推荐现有食堂或合规商家，判断问题是否已经被解决；②
+与具备相应资质的经营者探讨合作，明确责任和成本；③
+把菜谱、购物清单或非食品样卡作为需求研究，暂不制作食品；④
+必要且条件满足时才试单一餐品或净菜包。每个方案都计入自己的时间与放弃其他工作的机会成本。前述选项需要外部合作者时，应在实际接触前自行决定，不保证对方可合作。</p>
+<h2 id="用-20-个风险提示约束行动">7. 用 20 个风险提示约束行动</h2>
+<p>以下将原始风险清单迁移到本业务，不假定你的求职目标、城市或职业状况。</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr>
+<th>原风险编号</th>
+<th>对本任务的具体检测与应对</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 信息过载</td>
+<td>同一假设查完必要一手来源就停；第 7 天做继续/停止决定。</td>
+</tr>
+<tr>
+<td>2 完美主义</td>
+<td>样卡用于问需求，不等品牌视觉完善；食品销售仍须安全合规。</td>
+</tr>
+<tr>
+<td>3 城市选择过度优化</td>
+<td>先查当前可接触的合法场地；城市未知时不虚构跨城结论。</td>
+</tr>
+<tr>
+<td>4 收益锚定过高</td>
+<td>分别记录现金结余和包含自己人工的经营利润，保守/中性/乐观都列出。</td>
+</tr>
+<tr>
+<td>5 沉没成本绑定经验</td>
+<td>已买的设备不是继续依据；比较从今天起继续与停止的新增收益和风险。</td>
+</tr>
+<tr>
+<td>6 全有全无</td>
+<td>可先做访谈或合作可行性研究，不必立即辞职或投入全部资金。</td>
+</tr>
+<tr>
+<td>7 工具跳跃</td>
+<td>首周用一份成本表与访谈表，完成一次决策再考虑新工具。</td>
+</tr>
+<tr>
+<td>8 确认偏误</td>
+<td>每天记录不买的理由、反例和样本来源。</td>
+</tr>
+<tr>
+<td>9 并行分散</td>
+<td>一周只验证一个人群、一个关键假设，不同时做三个经营方案。</td>
+</tr>
+<tr>
+<td>10 依赖外部评价</td>
+<td>区分点赞、口头意向、实际付款、交付及复购；只把后者作为对应行为证据。</td>
+</tr>
+<tr>
+<td>11 时间焦虑</td>
+<td>以七天一轮和止损条件决策，不用年龄或一次失败推断长期结果。</td>
+</tr>
+<tr>
+<td>12 低估组织流程</td>
+<td>在成本与流程中计入采购、清洁、合规、售后及协作交接。</td>
+</tr>
+<tr>
+<td>13 FOMO</td>
+<td>新菜品和新平台先入待办，只有比当前关键假设更重要才切换。</td>
+</tr>
+<tr>
+<td>14 短期与长期错位</td>
+<td>同时记录当期单位经济和可积累的供应、流程、客诉处理经验。</td>
+</tr>
+<tr>
+<td>15 叙事固化</td>
+<td>把“我要摆摊”改问“目标顾客在哪一步被耽误”。</td>
+</tr>
+<tr>
+<td>16 准备伪装回避</td>
+<td>合规条件未满足时开展访谈；满足并达到预定条件时开展小规模试验。</td>
+</tr>
+<tr>
+<td>17 比较对象错位</td>
+<td>对照相近城市、租金、人数和时段，不能直接照搬网红营业额。</td>
+</tr>
+<tr>
+<td>18 高估 AI</td>
+<td>所有数字、法规和引用由人回到原始证据核对；不把模型互评当事实。</td>
+</tr>
+<tr>
+<td>19 目标漂移</td>
+<td>本周目标写成一个可验证问题，新的想法进入下轮队列。</td>
+</tr>
+<tr>
+<td>20 负面循环</td>
+<td>当分析无进展时，做一个安全且可执行的小动作，如完成一次访谈记录。</td>
+</tr>
+</tbody>
+</table>
+<h2 id="全球案例借方法不照搬法规">8. 全球案例：借方法，不照搬法规</h2>
+<ul>
+<li><strong>新加坡：小贩中心卫生清单。</strong><a
+href="https://www.nea.gov.sg/docs/default-source/our-services/public-cleanliness/covid-19/7-key-good-habits-for-stallholders.pdf">新加坡国家环境局</a>列出洗手、生熟分开和定期清洁等行为。可借鉴为开收摊检查卡；具体制度以中国属地要求为准。</li>
+<li><strong>美国：鲜切产品供应商核查。</strong><a
+href="https://www.fna.usda.gov/fs/produce-safety/processor">美国农业部指南</a>强调温度记录、加工分区与批次追踪。可借鉴记录来源、批次、储运和去向；美国学校供应链的数值与要求不自动适用于中国摊点。</li>
+<li><strong>威尔士：按环节审计废弃物。</strong><a
+href="https://businessofrecycling.wales.wrap.ngo/recycling-guide/hospitality/understand-your-waste-and-recycling-hospitality">WRAP
+餐饮指南</a>按备餐、储存和消费等位置观察废弃物。可把备料边角、过期变质和顾客剩余分开称量；其收运规则仅适用当地。</li>
+<li><strong>美国：移动食品设施供水。</strong><a
+href="https://www.fda.gov/food/retail-food-protection/fda-food-code">FDA
+食品法典</a>是供美国监管机构采用的示范文本；其<a
+href="https://www.fda.gov/media/194741/download">第 5-104.12
+节</a>说明临时设施替代供水的考虑。可借鉴为现场核对安全水源、洗手与污水处理的清单；不是中国的直接法律依据。</li>
+</ul>
+<p><a href="index.html">← 返回首页</a></p>
+</body>
+</html>

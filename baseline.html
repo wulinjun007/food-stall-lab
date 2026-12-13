@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>本地模型基线记录</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="research.css" />
+</head>
+<body>
+<a class="back" href="./">← 返回一餐计划</a>
+<header id="title-block-header">
+<h1 class="title">本地模型基线记录</h1>
+</header>
+<h1 id="餐饮算账本机单模型基线">餐饮算账：本机单模型基线</h1>
+<ul>
+<li>输入：虚构数据，售价 25 元/份，食材 9 元、包装 1 元、配送 2 元、损耗
+1 元/份，固定成本 360 元/日。</li>
+<li>判定：单份贡献 12 元，保本 30 份/日；公式 25 - 9 - 1 - 2 - 1 =
+12；360 / 12 = 30。</li>
+<li>环境：本地 Ollama API <code>http://127.0.0.1:11434</code>
+可访问；已安装模型 <code>qwen3:4b</code>，digest 前缀
+<code>359d7dd4bcda</code>。</li>
+<li>复现命令：将本站的 <code>test_baseline.py</code>
+下载至本地后，在文件所在目录执行
+<code>python3 test_baseline.py</code>。需要本地 Ollama 服务及已安装的
+<code>qwen3:4b</code>。脚本 POST 本机
+<code>/api/chat</code>，禁用思考、temperature 0、要求
+JSON，结果只打印到终端，不会覆盖已有结果文件。本站的
+<code>baseline-result.json</code>
+是首次测试的原始响应与耗时。公开版脚本只移除了自动写文件的操作，推理请求参数不变。</li>
+<li>结果：2026-12-13 北京时间 17:25 请求返回，墙钟时间 75.87
+秒。模型回答
+<code>{"contribution":13,"breakeven_quantity":360}</code>；两个数字均错误，判定
+<strong>未通过</strong>，人工应改为 12 和
+30。此耗时可能包含等待其他任务的时间，不能作为稳定推理速度；一次失败不可用于推断模型总体能力。</li>
+<li>不把此单模型算术测试视为多智能体交接、远程模型调用、超时恢复或框架验证。</li>
+</ul>
+<h1 id="工作台条件和后续测试路径">工作台条件和后续测试路径</h1>
+<ul>
+<li>n8n 命令未发现，Docker CLI 存在但 daemon
+无法连接；本次没有启动或修改 Docker。Python 当前解释器找不到
+langgraph、crewai、autogen。</li>
+<li>本机 Ollama 的 <code>/api/tags</code> 和 <code>/api/ps</code>
+返回本地模型配置与运行状态；这不代表远程模型凭证可用，本次未读取或测试任何远程凭证。</li>
+<li>n8n 可在隔离工作目录中安装官方指定版本，并把本地 HTTP
+模型节点、远程模型节点、审查节点和持久化节点连成一个测试流程；第一次仅用脱敏样本。中途模拟超时或退回，核对执行记录、文件是否保留以及副作用是否重复。安装和运行前先检查许可证、节点版本和网络费用；以上流程尚未实测。</li>
+<li>Dify：其自托管部署需要先检查官方当前部署步骤和 Docker/Compose
+条件；本机 daemon
+不可连接，不能声明已运行。应在隔离实例配置本地和远程模型，观察工作流追踪，并故意中断检验恢复；尚未实测。</li>
+<li>Langflow：在独立虚拟环境安装与当前 Python
+兼容的已固定版本，按官方说明设置本地模型、远程模型、审查与落盘节点。以同样样本对照单模型，记录任务标识、人工退回后产物版本及重复副作用；尚未实测。</li>
+</ul>
+</body>
+</html>
