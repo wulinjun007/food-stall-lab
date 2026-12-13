@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>网站设计优化参考</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <link rel="stylesheet" href="research.css" />
+</head>
+<body>
+<a class="back" href="./">← 返回一餐计划</a>
+<header id="title-block-header">
+<h1 class="title">网站设计优化参考</h1>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a href="#补充web-design-原始前-20"
+id="toc-补充web-design-原始前-20">补充：Web Design 原始前 20</a></li>
+<li><a href="#深读原始资料与可迁移做法"
+id="toc-深读原始资料与可迁移做法">深读原始资料与可迁移做法</a></li>
+<li><a href="#应用到一餐计划的观察与验收"
+id="toc-应用到一餐计划的观察与验收">应用到一餐计划的观察与验收</a></li>
+</ul>
+</nav>
+<p>检索日：2026-12-13（北京时间）；GitHub 仓库搜索
+<code>topic:frontend-design</code>，不限定语言、按 Stars 降序，原始 301
+个命中中前 20。Star 为查询时快照，只反映热度；topic
+作者自选，含代理工具和技能汇总，不能声称 20
+项均为实际界面或质量排名。</p>
+<p><a
+href="https://github.com/search?q=topic%3Afrontend-design&amp;type=repositories&amp;s=stars&amp;o=desc">打开原榜</a>
+| <a href="anti-ai-github-raw.json">原始 API 数据</a></p>
+<p class="table-hint">表格可左右滑动；也可聚焦表格后用方向键查看。</p>
+<table tabindex="0">
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 17%" />
+<col style="width: 23%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">排名</th>
+<th>仓库</th>
+<th style="text-align: right;">Stars</th>
+<th>归档</th>
+<th>与本任务的关系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><a
+href="https://github.com/fcakyon/claude-codex-settings">fcakyon/claude-codex-settings</a></td>
+<td style="text-align: right;">1228</td>
+<td>否</td>
+<td>代理配置集合；不是网站设计规范，只作候选线索</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><a
+href="https://github.com/joeseesun/qiaomu-design">joeseesun/qiaomu-design</a></td>
+<td style="text-align: right;">705</td>
+<td>否</td>
+<td>设计代理方法与案例；参考中文排版、真实页面复核</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><a
+href="https://github.com/Ilm-Alan/frontend-design">Ilm-Alan/frontend-design</a></td>
+<td style="text-align: right;">224</td>
+<td>否</td>
+<td>设计代理方法；风格预设不直接等同质量</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><a
+href="https://github.com/CodeWithMohymenul/Web-Developers-Figma-Resources">CodeWithMohymenul/Web-Developers-Figma-Resources</a></td>
+<td style="text-align: right;">216</td>
+<td>否</td>
+<td>Figma 资源汇总；版权与适用性需另查</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><a
+href="https://github.com/uxpilot-ai/frontend-design-skill">uxpilot-ai/frontend-design-skill</a></td>
+<td style="text-align: right;">212</td>
+<td>否</td>
+<td>依赖第三方画布的代理工作流；本次不引入</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><a
+href="https://github.com/funboy322/avoid-ai-design">funboy322/avoid-ai-design</a></td>
+<td style="text-align: right;">191</td>
+<td>否</td>
+<td>反套路审读案例；参考把产品真实数据放到前面</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td><a
+href="https://github.com/Moddingflow/better-design">Moddingflow/better-design</a></td>
+<td style="text-align: right;">128</td>
+<td>否</td>
+<td>任务驱动布局及多设备校验方法；不安装</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td><a
+href="https://github.com/LeoStehlik/no-slop-ui">LeoStehlik/no-slop-ui</a></td>
+<td style="text-align: right;">128</td>
+<td>否</td>
+<td>减少空泛卡片、优先可扫读信息；不安装</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td><a
+href="https://github.com/alexiseverage/aesthetic-frontend-skills">alexiseverage/aesthetic-frontend-skills</a></td>
+<td style="text-align: right;">108</td>
+<td>否</td>
+<td>实验性代理方法；未核验实际结果</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td><a
+href="https://github.com/Phantom-Con-Artist/unparalleled-skillset">Phantom-Con-Artist/unparalleled-skillset</a></td>
+<td style="text-align: right;">79</td>
+<td>否</td>
+<td>由产品和受众推导视觉方向；不采用其额外审批流程</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td><a
+href="https://github.com/PyModel/designer-skill">PyModel/designer-skill</a></td>
+<td style="text-align: right;">56</td>
+<td>否</td>
+<td>MCP 设计工具；外部工具非本次所需</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td><a
+href="https://github.com/Moonfredbadge/vibe-resp-skill">Moonfredbadge/vibe-resp-skill</a></td>
+<td style="text-align: right;">40</td>
+<td>否</td>
+<td>代理技能集合；非成品界面</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td><a
+href="https://github.com/sanky369/vibe-building-skills">sanky369/vibe-building-skills</a></td>
+<td style="text-align: right;">40</td>
+<td>否</td>
+<td>跨类别技能集合；非食品运营案例</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td><a
+href="https://github.com/chinhkrb113/devflow-kit">chinhkrb113/devflow-kit</a></td>
+<td style="text-align: right;">38</td>
+<td>否</td>
+<td>代理工具集合；需独立检验适配</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td><a
+href="https://github.com/b1rdmania/claude-brand-skills">b1rdmania/claude-brand-skills</a></td>
+<td style="text-align: right;">28</td>
+<td>否</td>
+<td>品牌技能流程；只作方向线索</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td><a
+href="https://github.com/dhananjaym182/ai-ui-design-skills">dhananjaym182/ai-ui-design-skills</a></td>
+<td style="text-align: right;">28</td>
+<td>否</td>
+<td>设计技能集合；未核验实际交互</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td><a
+href="https://github.com/DevvGwardo/impeccable">DevvGwardo/impeccable</a></td>
+<td style="text-align: right;">23</td>
+<td>否</td>
+<td>代理技能再封装；不把转发版本当原创依据</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td><a
+href="https://github.com/chrislemke/website_designs">chrislemke/website_designs</a></td>
+<td style="text-align: right;">22</td>
+<td>否</td>
+<td>网站视觉案例集合；参考许可须逐项确认</td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td><a
+href="https://github.com/JaimeJunr/claude-code-frontend-skills">JaimeJunr/claude-code-frontend-skills</a></td>
+<td style="text-align: right;">20</td>
+<td>否</td>
+<td>技能聚合；非独立设计标准</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td><a
+href="https://github.com/landie3310-bot/Design-master">landie3310-bot/Design-master</a></td>
+<td style="text-align: right;">18</td>
+<td>否</td>
+<td>技能聚合与路由；与主题不直接对应</td>
+</tr>
+</tbody>
+</table>
+<h2 id="补充web-design-原始前-20">补充：Web Design 原始前 20</h2>
+<p>2026-12-13（北京时间）；GitHub 仓库搜索
+<code>topic:web-design</code>，按 Stars 降序；匹配数
+7,301，未排除归档，不限定语言。此列表与 frontend-design
+分别查询，不混排。部分项目为工具或代理技能，Star
+不证明适配或视觉质量。</p>
+<p><a
+href="https://github.com/search?q=topic%3Aweb-design&amp;type=repositories&amp;s=stars&amp;o=desc">打开
+web-design 原榜</a> · <a href="web-design-github-top20.json">API
+原始快照</a></p>
+<p class="table-hint">表格可左右滑动；也可聚焦表格后用方向键查看。</p>
+<table tabindex="0">
+<colgroup>
+<col style="width: 23%" />
+<col style="width: 17%" />
+<col style="width: 23%" />
+<col style="width: 17%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th style="text-align: right;">排名</th>
+<th>仓库</th>
+<th style="text-align: right;">Stars</th>
+<th>归档</th>
+<th>与本任务的关系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><a
+href="https://github.com/Leonxlnx/taste-skill">Leonxlnx/taste-skill</a></td>
+<td style="text-align: right;">128818</td>
+<td>否</td>
+<td>代理设计方向方法；参考按任务定版式，不直接执行</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><a
+href="https://github.com/ConardLi/garden-skills">ConardLi/garden-skills</a></td>
+<td style="text-align: right;">16649</td>
+<td>否</td>
+<td>技能汇编；只作为候选线索</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><a
+href="https://github.com/nateherkai/scroll-craft">nateherkai/scroll-craft</a></td>
+<td style="text-align: right;">6323</td>
+<td>否</td>
+<td>滚动叙事工具；本站避免不必要的滚动动效</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><a href="https://github.com/ly525/luban-h5">ly525/luban-h5</a></td>
+<td style="text-align: right;">6250</td>
+<td>否</td>
+<td>H5 可视化编辑器；技术栈和业务不同</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><a
+href="https://github.com/brick-design/brick-design">brick-design/brick-design</a></td>
+<td style="text-align: right;">5142</td>
+<td>否</td>
+<td>低代码页面编排；参考对齐，不引入依赖</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><a
+href="https://github.com/youneslaaroussi/ui-buttons">youneslaaroussi/ui-buttons</a></td>
+<td style="text-align: right;">3879</td>
+<td>否</td>
+<td>按钮样式集；仅参考状态、键盘与触屏可达性</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td><a
+href="https://github.com/juliobsz/skills">juliobsz/skills</a></td>
+<td style="text-align: right;">1950</td>
+<td>否</td>
+<td>代理技能；其宣传结果未经本站独立验证</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td><a
+href="https://github.com/propjockey/augmented-ui">propjockey/augmented-ui</a></td>
+<td style="text-align: right;">1419</td>
+<td>否</td>
+<td>赛博朋克 CSS 外观；与用户 Apple 方向不匹配</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td><a
+href="https://github.com/ascoders/gaea-editor">ascoders/gaea-editor</a></td>
+<td style="text-align: right;">1343</td>
+<td>否</td>
+<td>浏览器页面编辑器；并非餐食业务案例</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td><a
+href="https://github.com/scrolltide/ai-studio-skill">scrolltide/ai-studio-skill</a></td>
+<td style="text-align: right;">1309</td>
+<td>否</td>
+<td>滚动视差工具；不应用到必须阅读的信息</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td><a
+href="https://github.com/INSANE0777/Awwwards-mcp">INSANE0777/Awwwards-mcp</a></td>
+<td style="text-align: right;">1197</td>
+<td>否</td>
+<td>设计案例搜索 MCP；外部截图和许可另行核实</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td><a
+href="https://github.com/rampstackco/claude-skills">rampstackco/claude-skills</a></td>
+<td style="text-align: right;">1175</td>
+<td>否</td>
+<td>技能集合；不是视觉规范原件</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td><a
+href="https://github.com/AnxForever/stylekit">AnxForever/stylekit</a></td>
+<td style="text-align: right;">998</td>
+<td>否</td>
+<td>风格卡片集；避免把固定模板直接套用</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td><a
+href="https://github.com/agiwhitelist/auteur">agiwhitelist/auteur</a></td>
+<td style="text-align: right;">942</td>
+<td>否</td>
+<td>代理设计审读工具；未在本项目执行</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td><a
+href="https://github.com/nevertoday/350-layout-compositions">nevertoday/350-layout-compositions</a></td>
+<td style="text-align: right;">937</td>
+<td>否</td>
+<td>布局参考资料；借鉴阅读顺序和构图，版权逐项核实</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td><a
+href="https://github.com/KeenRivals/bestmotherfucking.website">KeenRivals/bestmotherfucking.website</a></td>
+<td style="text-align: right;">926</td>
+<td>否</td>
+<td>极简网页示例；参考内容可读而非复制语气</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td><a
+href="https://github.com/xiaopu-ai/web-design">xiaopu-ai/web-design</a></td>
+<td style="text-align: right;">842</td>
+<td>否</td>
+<td>代理设计方法；未在本项目运行</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td><a
+href="https://github.com/mocasus/unprompted">mocasus/unprompted</a></td>
+<td style="text-align: right;">730</td>
+<td>否</td>
+<td>自动过滤工具；无障碍宣称不等于本站认证</td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td><a
+href="https://github.com/justinhartman/ui-ux-design-library">justinhartman/ui-ux-design-library</a></td>
+<td style="text-align: right;">677</td>
+<td>否</td>
+<td>书籍资料集合；许可及适用性另查</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td><a
+href="https://github.com/themeselection/best-chrome-extensions">themeselection/best-chrome-extensions</a></td>
+<td style="text-align: right;">605</td>
+<td>否</td>
+<td>浏览器扩展列表；与本站视觉目标不直接相关</td>
+</tr>
+</tbody>
+</table>
+<h2 id="深读原始资料与可迁移做法">深读原始资料与可迁移做法</h2>
+<p>以下为 README
+可见的方法和仓库作者的演示；不等同对本站的真实用户测试，且用户本次要求直接实施，不引入外部仓库的审批或安装流程。</p>
+<p class="table-hint">表格可左右滑动；也可聚焦表格后用方向键查看。</p>
+<table tabindex="0">
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>原始资料</th>
+<th>本次能验证的转化</th>
+<th>局限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a
+href="https://github.com/funboy322/avoid-ai-design/blob/2cac8120da96b10101b38b4a3941ae3d781e6326/README.md">funboy322/avoid-ai-design
+固定提交 README</a></td>
+<td>用真实任务与数据承载首屏；减少泛化大词、玻璃壳和重复装饰</td>
+<td>作者案例与扫描器不能证明本站观感改善</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/LeoStehlik/no-slop-ui/blob/739b5e4bdc764e052a5459b4c2e57f204dee9341/README.md">LeoStehlik/no-slop-ui
+固定提交 README</a></td>
+<td>在同空间中优先展示可比较信息；把重复卡片改为清晰的行或分组</td>
+<td>演示针对队列和表格，不能直接套用视觉样式</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/Moddingflow/better-design/blob/c373ad7fa122b8c0d63b1be756443cc93a56e71d/README.md">Moddingflow/better-design
+固定提交 README</a></td>
+<td>按用户任务而非固定首页模板组织信息；核查焦点、错误和手机宽度</td>
+<td>代理流程陈述不是无障碍认证</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/joeseesun/qiaomu-design/blob/ccd9cecb5b1f1e994eebf7bd814f2f0c35fe3bea/README.md">joeseesun/qiaomu-design
+固定提交 README</a></td>
+<td>中文行宽、断行、标点和桌面/移动截图独立审阅</td>
+<td>案例依具体题目而异，未经用户认可的风格不直接移植</td>
+</tr>
+<tr>
+<td><a
+href="https://github.com/Phantom-Con-Artist/unparalleled-skillset/blob/48caf5d8e6766fb1799e4c2dca9cd0c50a671840/README.md">Phantom-Con-Artist/unparalleled-skillset
+固定提交 README</a></td>
+<td>选择能反映产品本身的版式和首屏入口</td>
+<td>其外部审批建议不覆盖本用户直接制作的指令</td>
+</tr>
+</tbody>
+</table>
+<p>补充一手规范：<a
+href="https://developer.apple.com/design/human-interface-guidelines/layout">Apple
+Layout</a> 强调对齐、分组与阅读顺序；<a
+href="https://design-system.service.gov.uk/styles/images/">GOV.UK
+图片规范</a> 建议避免没有信息用途的装饰图片；<a
+href="https://primer.style/product/getting-started/foundations/typography/">Primer
+Typography</a>
+对行距、对齐和相对字号提供参考。这些规则按网页具体场景使用，不应作为照搬样式或品牌素材的授权。</p>
+<h2 id="应用到一餐计划的观察与验收">应用到一餐计划的观察与验收</h2>
+<ol type="1">
+<li>首屏优先提供“先确认什么、在哪里算账”的明确入口；文案说明用途，避免抽象口号。</li>
+<li>将职责相同的重复卡片整合为可扫读的步骤、对照或列表；继续保留完整研究、来源和安全边界。</li>
+<li>图像不能充当真实经营证据；如无法获得授权实景，以清楚标注的机制图或既有示意图辅助，不以装饰占据核心操作。</li>
+<li>逐项测试计算器、图表、模型状态切换、文章和引用链接；桌面与移动端实看并检查键盘焦点及减少动态效果。</li>
+<li>不因“去 AI
+味”机械禁用某一种颜色、布局或字体；判断标准是与餐食探索任务有关、容易阅读和验证。</li>
+</ol>
+</body>
+</html>
